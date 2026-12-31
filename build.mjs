@@ -1,0 +1,108 @@
+// Builds the whole site from src/. Runs every morning on GitHub, or by hand: node build.mjs
+import fs from "fs";
+const src=f=>fs.readFileSync("src/"+f,"utf8"),SITE="https://tradeyet.com";
+const dates=src("dates.js"),logic=src("logic.js");
+const M=new Function(dates+logic+";return{HOLIDAYS,EARLY,EVENTS,EARNINGS,LAST,eastern,lists,fmt,add,dow,trades,utc,row}")();
+const now=process.env.NOW?new Date(process.env.NOW):new Date(),t=M.eastern(now),{fmt,add,dow,trades,HOLIDAYS,EARLY}=M;
+const LOGO='<div class="logo"><a href="/">Trade<span class="yes">Yet</span>?</a></div>';
+const analytics=fs.existsSync("src/analytics.html")?src("analytics.html"):"";
+const full=d=>fmt(d,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+const page=({path,title,desc,body,js})=>`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+<meta name="theme-color" content="#14132a">
+<link rel="canonical" href="${SITE}${path}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${SITE}${path}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="TradeYet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+${src("style.css")}</style>
+</head>
+<body>
+${body}
+${src("footer.html")}
+<script>
+{
+${js||""}${src("share.js")}}
+</script>
+${analytics}</body>
+</html>
+`;
+const write=(f,s)=>{const d=f.split("/").slice(0,-1).join("/");if(d)fs.mkdirSync(d,{recursive:true});fs.writeFileSync(f,s)};
+
+// Pages for "is the market open on ...?"
+const years=[...new Set(Object.keys(HOLIDAYS).map(d=>d.slice(0,4)))];
+const named=n=>Object.keys(HOLIDAYS).filter(d=>HOLIDAYS[d].replace(" (observed)","")===n);
+const fixed=md=>years.map(y=>`${y}-${md}`);
+const PAGES=[
+["new-years-day","New Year’s Day",named("New Year’s Day"),"When January 1 falls on a Saturday, as in 2028, the market does not take a weekday off for it."],
+["mlk-day","Martin Luther King Jr. Day",named("MLK Day")],
+["presidents-day","Presidents’ Day",named("Presidents’ Day"),"The NYSE lists this holiday as Washington’s Birthday."],
+["good-friday","Good Friday",named("Good Friday"),"Good Friday is a stock market holiday even though it is not a federal holiday."],
+["easter-monday","Easter Monday",named("Good Friday").map(d=>add(d,3)),"The US market closes for Good Friday, not Easter Monday."],
+["memorial-day","Memorial Day",named("Memorial Day")],
+["juneteenth","Juneteenth",named("Juneteenth")],
+["july-4th","the Fourth of July",named("Independence Day"),"When July 4 falls on a weekend, the market closes on the nearest weekday."],
+["labor-day","Labor Day",named("Labor Day")],
+["columbus-day","Columbus Day",years.map(y=>{let d=y+"-10-08";while(dow(d)!==1)d=add(d,1);return d}),"Columbus Day, also called Indigenous Peoples’ Day, is a federal holiday, but not a stock market holiday."],
+["veterans-day","Veterans Day",fixed("11-11"),"Veterans Day is a federal holiday, but not a stock market holiday."],
+["thanksgiving","Thanksgiving",named("Thanksgiving"),"The market reopens the next day, but closes early at 1:00 PM ET."],
+["black-friday","Black Friday",named("Thanksgiving").map(d=>add(d,1))],
+["christmas-eve","Christmas Eve",fixed("12-24")],
+["christmas","Christmas",named("Christmas"),"When December 25 falls on a weekend, the market closes on the nearest weekday."],
+["new-years-eve","New Year’s Eve",fixed("12-31"),"New Year’s Eve is not a stock market holiday."]];
+const state=d=>HOLIDAYS[d]?["No","no","Closed"]:dow(d)%6===0?["No","no","Weekend"]:EARLY[d]?["Yes","early","Closes 1 PM"]:["Yes","yes","Open"];
+const LINKS='<ul class="links">'+PAGES.map(([s,n])=>`<li><a href="/${s}/">${n.replace(/^the /,"")}</a></li>`).join("")+"</ul>";
+const paths=["/"];
+for(const [slug,name,ds,note] of PAGES){
+  const up=ds.filter(d=>d>=t.d),d=up[0];if(!d)continue;
+  const [ans,cls,tag]=state(d);let n=add(d,1);while(!trades(n))n=add(n,1);
+  const holiday=HOLIDAYS[d],obs=holiday&&holiday.replace(" (observed)","")!==name.replace("Martin Luther King Jr. Day","MLK Day").replace("the Fourth of July","Independence Day")?` for ${holiday}`:"";
+  const why=tag==="Closed"?`Closed all day${obs}`:tag==="Weekend"?"It falls on a weekend":tag==="Open"?"Open regular hours":"Closes early at 1:00 PM ET";
+  const next=ans==="Yes"?(tag==="Open"?"9:30 AM to 4:00 PM ET":"Opens at 9:30 AM ET"):`Reopens ${fmt(n,{weekday:"long",month:"long",day:"numeric"})} at 9:30 AM ET`;
+  const y=d.slice(0,4),q=`Is the US stock market open on ${name}?`;
+  const say=tag==="Open"?`Yes. The NYSE and Nasdaq are open regular hours on ${full(d)}.`:tag==="Weekend"?`No. ${full(d)} is a weekend, so the NYSE and Nasdaq are closed.`:tag==="Closed"?`No. The NYSE and Nasdaq are closed on ${full(d)}${obs}.`:`Yes, but the NYSE and Nasdaq close early, at 1:00 PM ET, on ${full(d)}.`;
+  const rows=ds.map(x=>{const s=state(x);return M.row({d:x,long:1,name:fmt(x,{weekday:"long"}),time:s[2],cls:s[1]},t.d)}).join("");
+  const night=tag==="Closed"?" There is no overnight session the evening before.":"";
+  write(`${slug}/index.html`,page({path:`/${slug}/`,title:`Is the Stock Market Open on ${name.replace(/^the /,"")}? (${y}) | TradeYet`,desc:say,body:`<main>
+${LOGO}
+<h1>${q}</h1>
+<section id="box" aria-label="Answer">
+<div id="when">${fmt(d,{weekday:"short",month:"short",day:"numeric",year:"numeric"})}</div>
+<div id="ans" class="${ans==="Yes"?"yes":"no"}">${ans}</div>
+<div id="why" class="${cls==="early"?"early":""}">${why}</div>
+<div id="next">${next}</div>
+</section>
+<p class="lead">${say}${night}${note?" "+note:""}</p>
+<a class="btn" href="/">Is the market open right now?</a>
+<h2>${name.replace(/^the /,"")} by year</h2>
+<ul class="rows">${rows}</ul>
+<h2>Other days</h2>
+${LINKS}
+</main>`}));
+  paths.push(`/${slug}/`);
+}
+const l=M.lists({d:t.d,m:0});
+const fill={...l,LOGO,LINKS};
+write("index.html",page({path:"/",title:"Is the Stock Market Open? Live Yes or No | TradeYet",desc:"Is the US stock market open right now? Yes or no, plus overnight and after-hours status, market holidays, early closes and this week’s key dates.",body:src("home.html").replace(/\{\{(\w+)\}\}/g,(_,k)=>{if(!(k in fill))throw Error(k);return fill[k]}),js:dates+logic+src("page.js")}));
+write("404.html",page({path:"/404.html",title:"Page not found | TradeYet",desc:"Page not found.",body:`<main>${LOGO}<h1>That page doesn’t exist.</h1><a class="btn" href="/">Is the market open right now?</a></main>`}).replace("<title>",'<meta name="robots" content="noindex">\n<title>'));
+write("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`<url><loc>${SITE}${p}</loc><lastmod>${t.d}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+write("robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write("manifest.webmanifest",JSON.stringify({name:"TradeYet",short_name:"TradeYet",start_url:"/",display:"standalone",background_color:"#14132a",theme_color:"#14132a",icons:[{src:"/icon-192.png",sizes:"192x192",type:"image/png"},{src:"/icon-512.png",sizes:"512x512",type:"image/png"}]},null,1)+"\n");
+write(".nojekyll","");write("CNAME","tradeyet.com\n");
+console.log(paths.length,"pages for",t.d);
