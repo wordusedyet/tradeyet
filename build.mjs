@@ -1,5 +1,6 @@
 // Builds the whole site from src/. Runs every morning on GitHub, or by hand: node build.mjs
 import fs from "fs";
+import guides from "./src/guides.js";
 const src=f=>fs.readFileSync("src/"+f,"utf8"),SITE="https://tradeyet.com";
 const dates=src("dates.js"),logic=src("logic.js");
 const M=new Function(dates+logic+";return{HOLIDAYS,EARLY,EVENTS,EARNINGS,LAST,eastern,lists,fmt,add,dow,trades,utc,row}")();
@@ -68,6 +69,8 @@ const PAGES=[
 ["new-years-eve","New Year’s Eve",fixed("12-31"),"New Year’s Eve is not a stock market holiday."]];
 const state=d=>HOLIDAYS[d]?["No","no","Closed"]:dow(d)%6===0?["No","no","Weekend"]:EARLY[d]?["Yes","early","Closes 1 PM"]:["Yes","yes","Open"];
 const LINKS='<ul class="links">'+PAGES.map(([s,n])=>`<li><a href="/${s}/">${n.replace(/^the /,"")}</a></li>`).join("")+"</ul>";
+const G=guides({t,M,state,full});
+const GUIDES='<ul class="links">'+G.map(g=>`<li><a href="/${g.slug}/">${g.link}</a></li>`).join("")+"</ul>";
 const paths=["/"];
 for(const [slug,name,ds,note] of PAGES){
   const up=ds.filter(d=>d>=t.d),d=up[0];if(!d)continue;
@@ -94,11 +97,33 @@ ${LOGO}
 <ul class="rows">${rows}</ul>
 <h2>Other days</h2>
 ${LINKS}
+<h2>Hours and key dates</h2>
+${GUIDES}
 </main>`}));
   paths.push(`/${slug}/`);
 }
+for(const g of G){
+  write(`${g.slug}/index.html`,page({path:`/${g.slug}/`,title:g.title,desc:g.desc,body:`<main>
+${LOGO}
+<h1>${g.h1}</h1>
+<section id="box" aria-label="Answer">
+<div id="when">${g.when}</div>
+<div id="ans" class="${g.cls}${g.ans.length>7?" long xl":g.ans.length>3?" long":""}">${g.ans}</div>
+<div id="why">${g.why}</div>
+<div id="next">${g.next}</div>
+</section>
+<p class="lead">${g.lead}</p>
+<a class="btn" href="/">Is the market open right now?</a>
+${g.more}
+<h2>Hours and key dates</h2>
+${GUIDES}
+<h2>Is it open on…?</h2>
+${LINKS}
+</main>`}));
+  paths.push(`/${g.slug}/`);
+}
 const l=M.lists({d:t.d,m:0});
-const fill={...l,LOGO,LINKS};
+const fill={...l,LOGO,LINKS,GUIDES};
 write("index.html",page({path:"/",title:"Is the Stock Market Open? Live Yes or No | TradeYet",desc:"Is the US stock market open right now? Yes or no, plus overnight and after-hours status, market holidays, early closes and this week’s key dates.",body:src("home.html").replace(/\{\{(\w+)\}\}/g,(_,k)=>{if(!(k in fill))throw Error(k);return fill[k]}),js:dates+logic+src("page.js")}));
 write("404.html",page({path:"/404.html",title:"Page not found | TradeYet",desc:"Page not found.",body:`<main>${LOGO}<h1>That page doesn’t exist.</h1><a class="btn" href="/">Is the market open right now?</a></main>`}).replace("<title>",'<meta name="robots" content="noindex">\n<title>'));
 write("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`<url><loc>${SITE}${p}</loc><lastmod>${t.d}</lastmod></url>`).join("\n")}\n</urlset>\n`);
