@@ -38,14 +38,15 @@ const marks=()=>[...Object.entries(HOLIDAYS).map(([d,name])=>({d,name,time:"Clos
 const byDay=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
 
 const row=(e,today)=>`<li${e.d<today?' class="past"':""}><time datetime="${e.d}">${e.long?fmt(e.d,{month:"short",day:"numeric",year:"numeric"}):short(e.d)}</time><div>${e.name}${e.note?`<small>${e.note}</small>`:""}</div><span class="${e.d<today?"":e.cls||""}">${e.time}</span></li>`;
+const SHORT={"Inflation (CPI)":"CPI inflation","Fed rate decision":"Fed decision"};
 // The day list: today, then the next ten weekdays
 function agenda(t){
   const days=[t.d],off=dow(t.d)%6===0;
   for(let d=add(t.d,1);days.length<11;d=add(d,1))if(dow(d)%6)days.push(d);
   return days.map((d,i)=>{
-    const ev=[...(HOLIDAYS[d]?[{name:HOLIDAYS[d]}]:[]),...(EARLY[d]?[{name:EARLY[d]}]:[]),...EVENTS.filter(e=>e.d===d),...EARNINGS.filter(e=>e.d===d).map(e=>({name:e.name,time:"Earnings, "+e.time.toLowerCase()}))];
+    const ev=[...(HOLIDAYS[d]?[{name:HOLIDAYS[d]}]:[]),...(EARLY[d]?[{name:EARLY[d]}]:[]),...EVENTS.filter(e=>e.d===d).map(e=>({...e,name:SHORT[e.name]||e.name})),...EARNINGS.filter(e=>e.d===d).map(e=>({name:e.name,note:"Earnings, "+e.time.toLowerCase()}))];
     const wknd=dow(d)%6===0,s=HOLIDAYS[d]||wknd?["Closed","no"]:d===t.d&&t.m>=closeAt(d)?["Done","mute"]:EARLY[d]?["1 PM close","early"]:["Open","open"];
-    return(i&&dow(d)===1&&!(off&&days[i-1]===t.d)?'<li class="wk">Weekend</li>':"")+`<li${d===t.d?' class="now" aria-current="date"':""}><time datetime="${d}"><b>${fmt(d,{weekday:"short"})}</b> ${fmt(d,{month:"short",day:"numeric"})}</time><div>${wknd?"<p>Weekend</p>":ev.map(e=>`<p>${e.name}${e.time?`<small>${e.time}</small>`:""}</p>`).join("")}</div><span class="${s[1]}">${s[0]}</span></li>`;
+    return(i&&dow(d)===1&&!(off&&days[i-1]===t.d)?'<li class="wk">Weekend</li>':"")+`<li${d===t.d?' class="now" aria-current="date"':""}><time datetime="${d}">${fmt(d,{weekday:"short"})} ${fmt(d,{month:"short",day:"numeric"})}</time><div>${wknd?"<p>Weekend</p>":ev.map(e=>`<p>${e.name}${e.time?`<i> - ${e.time}</i>`:""}${e.note&&e.note.startsWith("Earnings")?`<small>${e.note}</small>`:""}</p>`).join("")}</div><span class="${s[1]}">${s[0]}</span></li>`;
   }).join("");
 }
 function lists(t){

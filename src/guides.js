@@ -17,7 +17,7 @@ export default function guides({t,M,state,full}){
     desc:`The next US stock market holiday is ${HOLIDAYS[h].replace(" (observed)","")}, ${full(h)}. See every day the NYSE and Nasdaq are closed.`,
     h1:"When is the next stock market holiday?",when:"Next market holiday",ans:big(h),cls:"no",why:HOLIDAYS[h],next:`${wd(h)} · Closed all day`,
     lead:"The NYSE and Nasdaq close for 10 holidays in a normal year. Columbus Day and Veterans Day are not on the list, even though they are federal holidays. Good Friday is on it, even though it is not a federal holiday.",
-    more:byYear(hol,"Stock market holidays",d=>HOLIDAYS[d],wd,"no")+`\n<p class="lead">When a holiday lands on a Saturday, the market usually closes on Friday. When it lands on a Sunday, it closes on Monday. New Year’s Day on a Saturday gets no weekday off, which is why 2028 has only nine.</p>`});
+    more:byYear(hol,"Stock market holidays",d=>HOLIDAYS[d],d=>`<i>${wd(d)}</i>`,"no")+`\n<p class="lead">When a holiday lands on a Saturday, the market usually closes on Friday. When it lands on a Sunday, it closes on Monday. New Year’s Day on a Saturday gets no weekday off, which is why 2028 has only nine.</p>`});
   if(e)G.push({slug:"early-close",link:"Early close days",title:`Stock Market Early Close Days ${year(e)} | TradeYet`,
     desc:`The next early close for the US stock market is ${full(e)}. The NYSE and Nasdaq close at 1:00 PM ET.`,
     h1:"When does the stock market close early?",when:"Next early close",ans:big(e),cls:"early",why:EARLY[e],next:`${wd(e)} · Closes at 1:00 PM ET`,

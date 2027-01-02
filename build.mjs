@@ -80,7 +80,7 @@ for(const [slug,name,ds,note] of PAGES){
   const next=ans==="Yes"?(tag==="Open"?"9:30 AM to 4:00 PM ET":"Opens at 9:30 AM ET"):`Reopens ${fmt(n,{weekday:"long",month:"long",day:"numeric"})} at 9:30 AM ET`;
   const y=d.slice(0,4),q=`Is the US stock market open on ${name}?`;
   const say=tag==="Open"?`Yes. The NYSE and Nasdaq are open regular hours on ${full(d)}.`:tag==="Weekend"?`No. ${full(d)} is a weekend, so the NYSE and Nasdaq are closed.`:tag==="Closed"?`No. The NYSE and Nasdaq are closed on ${full(d)}${obs}.`:`Yes, but the NYSE and Nasdaq close early, at 1:00 PM ET, on ${full(d)}.`;
-  const rows=ds.map(x=>{const s=state(x);return M.row({d:x,long:1,name:fmt(x,{weekday:"long"}),time:s[2],cls:s[1]},t.d)}).join("");
+  const rows=ds.map(x=>{const s=state(x);return M.row({d:x,long:1,name:`<i>${fmt(x,{weekday:"long"})}</i>`,time:s[2],cls:s[1]},t.d)}).join("");
   const night=tag==="Closed"?" There is no overnight session the evening before.":"";
   write(`${slug}/index.html`,page({path:`/${slug}/`,title:`Is the Stock Market Open on ${name.replace(/^the /,"")}? (${y}) | TradeYet`,desc:say,body:`<main>
 ${LOGO}

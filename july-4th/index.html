@@ -76,15 +76,18 @@ details .links{margin:0 0 10px}
 #days li>span{flex:none;font-size:14px;font-weight:600}
 #days .now{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:var(--box)}
 #days,.rows{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-#days li,.rows li{display:flex;align-items:baseline;gap:10px;padding:9px 11px;border:1px solid var(--bubble);border-radius:10px}
-#days time,.rows time{flex:none;width:92px;white-space:nowrap;color:var(--mute)}#days time b{color:var(--ink)}
+#days li,.rows li{display:flex;align-items:baseline;gap:9px;padding:9px 11px;border:1px solid var(--bubble);border-radius:10px}
+#days time,.rows time{flex:none;width:84px;white-space:nowrap;color:var(--mute)}
 .rows time{width:102px;font-weight:600}
 #days .now{border-color:var(--ink)}
 #days .wk{border:0;padding:4px 0;font-size:13px;color:var(--mute);justify-content:center}
 #more{margin-top:20px}
 details .rows{margin:4px 0 14px}
 .btn{text-align:center}
-@media(max-width:350px){#days li,.rows li{font-size:13.5px;gap:8px;padding:9px}.rows time{width:90px}#days time{width:84px}.btn{font-size:15px}}
+@media(max-width:350px){#days li,.rows li{font-size:13.5px;gap:8px;padding:9px}.rows time{width:90px}#days li{font-size:13px;gap:6px}#days li>span{font-size:13px}.btn{font-size:15px}}
+#days i,.rows i{font-style:normal;font-weight:400;color:var(--mute)}#days i{white-space:nowrap;font-size:.94em}
+@media(max-width:350px){#days time{width:74px}}
+@media(min-width:351px) and (max-width:374px){#days li{font-size:14px;gap:7px}#days time{width:79px}}
 </style>
 </head>
 <body>
@@ -100,7 +103,7 @@ details .rows{margin:4px 0 14px}
 <p class="lead">No. The NYSE and Nasdaq are closed on Monday, July 5, 2027. There is no overnight session the evening before. When July 4 falls on a weekend, the market closes on the nearest weekday.</p>
 <a class="btn" href="/">Is the market open right now?</a>
 <h2>Fourth of July by year</h2>
-<ul class="rows"><li><time datetime="2027-07-05">Jul 5, 2027</time><div>Monday</div><span class="no">Closed</span></li><li><time datetime="2028-07-04">Jul 4, 2028</time><div>Tuesday</div><span class="no">Closed</span></li><li><time datetime="2029-07-04">Jul 4, 2029</time><div>Wednesday</div><span class="no">Closed</span></li></ul>
+<ul class="rows"><li><time datetime="2027-07-05">Jul 5, 2027</time><div><i>Monday</i></div><span class="no">Closed</span></li><li><time datetime="2028-07-04">Jul 4, 2028</time><div><i>Tuesday</i></div><span class="no">Closed</span></li><li><time datetime="2029-07-04">Jul 4, 2029</time><div><i>Wednesday</i></div><span class="no">Closed</span></li></ul>
 <h2>Other days</h2>
 <ul class="links"><li><a href="/new-years-day/">New Year’s Day</a></li><li><a href="/mlk-day/">Martin Luther King Jr. Day</a></li><li><a href="/presidents-day/">Presidents’ Day</a></li><li><a href="/good-friday/">Good Friday</a></li><li><a href="/easter-monday/">Easter Monday</a></li><li><a href="/memorial-day/">Memorial Day</a></li><li><a href="/juneteenth/">Juneteenth</a></li><li><a href="/july-4th/">Fourth of July</a></li><li><a href="/labor-day/">Labor Day</a></li><li><a href="/columbus-day/">Columbus Day</a></li><li><a href="/veterans-day/">Veterans Day</a></li><li><a href="/thanksgiving/">Thanksgiving</a></li><li><a href="/black-friday/">Black Friday</a></li><li><a href="/christmas-eve/">Christmas Eve</a></li><li><a href="/christmas/">Christmas</a></li><li><a href="/new-years-eve/">New Year’s Eve</a></li></ul>
 <h2>Hours and key dates</h2>
