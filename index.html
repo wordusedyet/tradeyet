@@ -67,8 +67,6 @@ footer p{margin:0}
 #ans.long{font-size:64px;line-height:88px;white-space:nowrap}
 details .links{margin:0 0 10px}
 #ans.xl{font-size:52px;letter-spacing:-2px}
-#when.today{font-size:23px;line-height:1.25;font-weight:700}
-#time{font-size:14px;color:var(--mute)}
 #next:empty{display:none}
 #ext b{font-weight:600}
 #days div{flex:1}#days p{margin:0;font-weight:700}#days p+p{margin-top:6px}
@@ -92,6 +90,7 @@ details .rows{margin:4px 0 14px}
 #days p,.rows div{font-weight:400}
 .rows li{position:relative}.rows a::after{content:"";position:absolute;inset:0;border-radius:10px}
 .rows li:has(a):hover{border-color:var(--yes)}
+#now{margin-top:12px;font-size:15px;color:var(--mute)}#now #when{font-size:inherit;font-weight:400}
 </style>
 </head>
 <body>
@@ -99,12 +98,11 @@ details .rows{margin:4px 0 14px}
 <div class="logo"><a href="/">Trade<span class="yes">Yet</span>?</a></div>
 <h1>Is the US stock market open?</h1>
 <section id="box" aria-label="Answer">
-<div id="when" class="today"></div>
-<div id="time"></div>
 <div id="ans" role="status">&nbsp;</div>
 <div id="why"></div>
 <div id="next"></div>
 <div id="local"></div>
+<div id="now"><div id="when"></div><div id="time"></div></div>
 <div id="ext"></div>
 </section>
 
@@ -219,7 +217,7 @@ const $=i=>document.getElementById(i);
 let drawn="";
 function draw(){
   const real=new Date(),t=eastern(real),a=answer(t),x=extended(t);
-  $("when").textContent=fmt(t.d,{weekday:"long",month:"long",day:"numeric"});$("time").textContent=`${clock(t.m)} ET`;
+  $("when").textContent="Current time - "+fmt(t.d,{weekday:"long",month:"long",day:"numeric"});$("time").textContent=`${clock(t.m)} ET`;
   if($("ans").textContent!==a.ans)$("ans").textContent=a.ans;
   $("ans").className=a.cls;$("why").className=a.whyCls||"";$("next").textContent=a.next;
   $("why").textContent=x&&x.on&&a.ans==="No"&&!trades(t.d)?"Regular trading is closed":a.why;
