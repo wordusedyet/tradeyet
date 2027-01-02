@@ -112,8 +112,8 @@ ${LOGO}
 <div id="why">${g.why}</div>
 <div id="next">${g.next}</div>
 </section>
-<p class="lead">${g.lead}</p>
-<a class="btn" href="/">Is the market open right now?</a>
+${g.lead?`<p class="lead">${g.lead}</p>
+`:""}<a class="btn" href="/">Is the market open right now?</a>
 ${g.more}
 <h2>Hours and key dates</h2>
 ${GUIDES}

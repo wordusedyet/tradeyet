@@ -91,6 +91,10 @@ details .rows{margin:4px 0 14px}
 .rows li{position:relative}.rows a::after{content:"";position:absolute;inset:0;border-radius:10px}
 .rows li:has(a):hover{border-color:var(--yes)}
 #now{margin-top:12px;font-size:15px;color:var(--mute)}#now #when{font-size:inherit;font-weight:400}
+#days li{position:relative}#days a{color:var(--ink);text-decoration-color:var(--bubble);text-underline-offset:3px}#days a:hover{color:var(--yes)}
+#days li:not(:has(p+p)) a::after{content:"";position:absolute;inset:0;border-radius:10px}
+#days li:has(a):hover:not(.now){border-color:var(--yes)}
+.qa{margin-top:6px}.qa summary{min-height:44px;padding:8px 0;justify-content:flex-start;font-size:15px;font-weight:600}.qa p{font-size:16px}
 </style>
 </head>
 <body>
@@ -109,7 +113,7 @@ details .rows{margin:4px 0 14px}
 <h2>Places that don’t change clocks</h2><ul class="rows"><li><div>Arizona<small>November to March</small></div><span>7:30 AM – 2:00 PM</span></li><li><div>Arizona<small>March to November</small></div><span>6:30 AM – 1:00 PM</span></li><li><div>Hawaii<small>November to March</small></div><span>4:30 AM – 11:00 AM</span></li><li><div>Hawaii<small>March to November</small></div><span>3:30 AM – 10:00 AM</span></li></ul>
 <h2>All sessions, Eastern Time</h2><ul class="rows"><li><div>Overnight<small>Sunday to Thursday nights</small></div><span>9:00 PM – 4:00 AM</span></li><li><div>Pre-market</div><span>4:00 AM – 9:30 AM</span></li><li><div>Regular hours</div><span>9:30 AM – 4:00 PM</span></li><li><div>After-hours</div><span>4:00 PM – 8:00 PM</span></li></ul>
 <h2>Hours and key dates</h2>
-<ul class="links"><li><a href="/market-holidays/">Market holidays</a></li><li><a href="/early-close/">Early close days</a></li><li><a href="/market-hours/">Market hours by time zone</a></li><li><a href="/after-hours/">Pre-market and after-hours</a></li><li><a href="/overnight-trading/">Overnight trading</a></li><li><a href="/weekends/">Weekends</a></li><li><a href="/fed-meetings/">Fed meeting dates</a></li><li><a href="/jobs-report/">Jobs report dates</a></li><li><a href="/cpi-report/">Inflation (CPI) dates</a></li></ul>
+<ul class="links"><li><a href="/market-holidays/">Market holidays</a></li><li><a href="/early-close/">Early close days</a></li><li><a href="/market-hours/">Market hours by time zone</a></li><li><a href="/after-hours/">Pre-market and after-hours</a></li><li><a href="/overnight-trading/">Overnight trading</a></li><li><a href="/weekends/">Weekends</a></li><li><a href="/fed-meetings/">Fed meeting dates</a></li><li><a href="/jobs-report/">Jobs report dates</a></li><li><a href="/cpi-report/">Inflation (CPI) dates</a></li><li><a href="/earnings/">Earnings dates</a></li></ul>
 <h2>Is it open on…?</h2>
 <ul class="links"><li><a href="/new-years-day/">New Year’s Day</a></li><li><a href="/mlk-day/">Martin Luther King Jr. Day</a></li><li><a href="/presidents-day/">Presidents’ Day</a></li><li><a href="/good-friday/">Good Friday</a></li><li><a href="/easter-monday/">Easter Monday</a></li><li><a href="/memorial-day/">Memorial Day</a></li><li><a href="/juneteenth/">Juneteenth</a></li><li><a href="/july-4th/">Fourth of July</a></li><li><a href="/labor-day/">Labor Day</a></li><li><a href="/columbus-day/">Columbus Day</a></li><li><a href="/veterans-day/">Veterans Day</a></li><li><a href="/thanksgiving/">Thanksgiving</a></li><li><a href="/black-friday/">Black Friday</a></li><li><a href="/christmas-eve/">Christmas Eve</a></li><li><a href="/christmas/">Christmas</a></li><li><a href="/new-years-eve/">New Year’s Eve</a></li></ul>
 </main>

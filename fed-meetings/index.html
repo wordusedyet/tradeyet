@@ -91,6 +91,10 @@ details .rows{margin:4px 0 14px}
 .rows li{position:relative}.rows a::after{content:"";position:absolute;inset:0;border-radius:10px}
 .rows li:has(a):hover{border-color:var(--yes)}
 #now{margin-top:12px;font-size:15px;color:var(--mute)}#now #when{font-size:inherit;font-weight:400}
+#days li{position:relative}#days a{color:var(--ink);text-decoration-color:var(--bubble);text-underline-offset:3px}#days a:hover{color:var(--yes)}
+#days li:not(:has(p+p)) a::after{content:"";position:absolute;inset:0;border-radius:10px}
+#days li:has(a):hover:not(.now){border-color:var(--yes)}
+.qa{margin-top:6px}.qa summary{min-height:44px;padding:8px 0;justify-content:flex-start;font-size:15px;font-weight:600}.qa p{font-size:16px}
 </style>
 </head>
 <body>
@@ -103,13 +107,21 @@ details .rows{margin:4px 0 14px}
 <div id="why">Wednesday at 2:00 PM ET</div>
 <div id="next">Meeting dates: Jan 26–27, 2027</div>
 </section>
-<p class="lead">The Federal Reserve sets its main interest rate at these two-day meetings. The decision comes out at 2:00 PM Eastern Time on the second day. The dates are tentative, so the Fed can change them.</p>
 <a class="btn" href="/">Is the market open right now?</a>
+<h2>What is a Fed meeting?</h2><p class="lead">The Federal Reserve is the central bank of the US. A group of its leaders, called the FOMC, meets for two days at a time through the year. At most meetings, they vote on whether to raise, lower or hold the Fed’s main interest rate.</p>
+<h2>Why it matters</h2><p class="lead">The Fed’s rate affects what people pay on credit cards, car loans and business loans, and what they earn on savings. Higher rates tend to slow spending and inflation. Lower rates do the opposite. Stocks often swing in the minutes after a decision.</p>
+<h2>Questions and answers</h2>
+<div class="qa"><details><summary><u>What time is the Fed decision?</u></summary><p>2:00 PM Eastern Time on the second day of the meeting, while the stock market is open. The Fed Chair usually takes questions from reporters soon after.</p></details>
+<details><summary><u>What does it mean when the Fed holds rates?</u></summary><p>It means the rate stays where it is.</p></details>
+<details><summary><u>Is a rate cut good for stocks?</u></summary><p>Often, because borrowing gets cheaper. But if the Fed is cutting because the economy is weak, stocks can still fall.</p></details>
+<details><summary><u>Does the Fed set mortgage rates?</u></summary><p>Not directly. Mortgage rates are set by lenders and tend to follow long-term bond rates, which move with what investors expect from the Fed.</p></details>
+<details><summary><u>What are Fed minutes?</u></summary><p>Detailed notes from a meeting. They usually come out three weeks after the decision, at 2:00 PM Eastern Time.</p></details>
+<details><summary><u>Can the Fed change these dates?</u></summary><p>Yes. The Fed calls its schedule tentative, and it can also meet at other times if it needs to.</p></details></div>
 <h2>Fed meetings in 2027</h2><ul class="rows"><li><time datetime="2027-01-27">Jan 27, 2027</time><div>Rate decision<small>Meeting Jan 26–27</small></div><span class="">2:00 PM</span></li><li><time datetime="2027-03-17">Mar 17, 2027</time><div>Rate decision<small>Meeting Mar 16–17</small></div><span class="">2:00 PM</span></li><li><time datetime="2027-04-28">Apr 28, 2027</time><div>Rate decision<small>Meeting Apr 27–28</small></div><span class="">2:00 PM</span></li><li><time datetime="2027-06-09">Jun 9, 2027</time><div>Rate decision<small>Meeting Jun 8–9</small></div><span class="">2:00 PM</span></li><li><time datetime="2027-07-28">Jul 28, 2027</time><div>Rate decision<small>Meeting Jul 27–28</small></div><span class="">2:00 PM</span></li><li><time datetime="2027-09-15">Sep 15, 2027</time><div>Rate decision<small>Meeting Sep 14–15</small></div><span class="">2:00 PM</span></li><li><time datetime="2027-11-17">Nov 17, 2027</time><div>Rate decision<small>Meeting Nov 16–17</small></div><span class="">2:00 PM</span></li></ul>
 <h2>Fed meetings in 2028</h2><ul class="rows"><li><time datetime="2028-01-26">Jan 26, 2028</time><div>Rate decision<small>Meeting Jan 25–26</small></div><span class="">2:00 PM</span></li></ul>
 <p class="lead">The Fed also meets October 26–27, 2027, but plans to discuss long-term strategy, with no rate decision.</p>
 <h2>Hours and key dates</h2>
-<ul class="links"><li><a href="/market-holidays/">Market holidays</a></li><li><a href="/early-close/">Early close days</a></li><li><a href="/market-hours/">Market hours by time zone</a></li><li><a href="/after-hours/">Pre-market and after-hours</a></li><li><a href="/overnight-trading/">Overnight trading</a></li><li><a href="/weekends/">Weekends</a></li><li><a href="/fed-meetings/">Fed meeting dates</a></li><li><a href="/jobs-report/">Jobs report dates</a></li><li><a href="/cpi-report/">Inflation (CPI) dates</a></li></ul>
+<ul class="links"><li><a href="/market-holidays/">Market holidays</a></li><li><a href="/early-close/">Early close days</a></li><li><a href="/market-hours/">Market hours by time zone</a></li><li><a href="/after-hours/">Pre-market and after-hours</a></li><li><a href="/overnight-trading/">Overnight trading</a></li><li><a href="/weekends/">Weekends</a></li><li><a href="/fed-meetings/">Fed meeting dates</a></li><li><a href="/jobs-report/">Jobs report dates</a></li><li><a href="/cpi-report/">Inflation (CPI) dates</a></li><li><a href="/earnings/">Earnings dates</a></li></ul>
 <h2>Is it open on…?</h2>
 <ul class="links"><li><a href="/new-years-day/">New Year’s Day</a></li><li><a href="/mlk-day/">Martin Luther King Jr. Day</a></li><li><a href="/presidents-day/">Presidents’ Day</a></li><li><a href="/good-friday/">Good Friday</a></li><li><a href="/easter-monday/">Easter Monday</a></li><li><a href="/memorial-day/">Memorial Day</a></li><li><a href="/juneteenth/">Juneteenth</a></li><li><a href="/july-4th/">Fourth of July</a></li><li><a href="/labor-day/">Labor Day</a></li><li><a href="/columbus-day/">Columbus Day</a></li><li><a href="/veterans-day/">Veterans Day</a></li><li><a href="/thanksgiving/">Thanksgiving</a></li><li><a href="/black-friday/">Black Friday</a></li><li><a href="/christmas-eve/">Christmas Eve</a></li><li><a href="/christmas/">Christmas</a></li><li><a href="/new-years-eve/">New Year’s Eve</a></li></ul>
 </main>

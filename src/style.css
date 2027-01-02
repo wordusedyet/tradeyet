@@ -67,3 +67,7 @@ details .rows{margin:4px 0 14px}
 .rows li{position:relative}.rows a::after{content:"";position:absolute;inset:0;border-radius:10px}
 .rows li:has(a):hover{border-color:var(--yes)}
 #now{margin-top:12px;font-size:15px;color:var(--mute)}#now #when{font-size:inherit;font-weight:400}
+#days li{position:relative}#days a{color:var(--ink);text-decoration-color:var(--bubble);text-underline-offset:3px}#days a:hover{color:var(--yes)}
+#days li:not(:has(p+p)) a::after{content:"";position:absolute;inset:0;border-radius:10px}
+#days li:has(a):hover:not(.now){border-color:var(--yes)}
+.qa{margin-top:6px}.qa summary{min-height:44px;padding:8px 0;justify-content:flex-start;font-size:15px;font-weight:600}.qa p{font-size:16px}

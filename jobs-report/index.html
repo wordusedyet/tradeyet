@@ -91,6 +91,10 @@ details .rows{margin:4px 0 14px}
 .rows li{position:relative}.rows a::after{content:"";position:absolute;inset:0;border-radius:10px}
 .rows li:has(a):hover{border-color:var(--yes)}
 #now{margin-top:12px;font-size:15px;color:var(--mute)}#now #when{font-size:inherit;font-weight:400}
+#days li{position:relative}#days a{color:var(--ink);text-decoration-color:var(--bubble);text-underline-offset:3px}#days a:hover{color:var(--yes)}
+#days li:not(:has(p+p)) a::after{content:"";position:absolute;inset:0;border-radius:10px}
+#days li:has(a):hover:not(.now){border-color:var(--yes)}
+.qa{margin-top:6px}.qa summary{min-height:44px;padding:8px 0;justify-content:flex-start;font-size:15px;font-weight:600}.qa p{font-size:16px}
 </style>
 </head>
 <body>
@@ -103,11 +107,18 @@ details .rows{margin:4px 0 14px}
 <div id="why">Friday at 8:30 AM ET</div>
 <div id="next">Covers December 2026</div>
 </section>
-<p class="lead">The jobs report shows how many jobs the US added or lost and the unemployment rate. The Bureau of Labor Statistics publishes it, usually on a Friday, an hour before the stock market opens.</p>
 <a class="btn" href="/">Is the market open right now?</a>
+<h2>What is the jobs report?</h2><p class="lead">The jobs report is a monthly update on hiring in the US. It shows how many jobs were added or lost, the unemployment rate and how fast pay is rising. The Bureau of Labor Statistics publishes it, and its official name is the Employment Situation.</p>
+<h2>Why it matters</h2><p class="lead">Jobs mean paychecks, and paychecks drive spending, so this is one of the quickest ways to see how the economy is doing. It also shapes what investors expect the Federal Reserve to do with interest rates. Stocks can move quickly when the numbers are a surprise.</p>
+<h2>Questions and answers</h2>
+<div class="qa"><details><summary><u>What time does the jobs report come out?</u></summary><p>8:30 AM Eastern Time, an hour before the stock market opens.</p></details>
+<details><summary><u>Is the jobs report always on the first Friday?</u></summary><p>Often, but not always. Some months it comes out on the second Friday. The dates below are the official ones.</p></details>
+<details><summary><u>What are nonfarm payrolls?</u></summary><p>It is the main number in the report: how many jobs US employers added or lost that month. It leaves out farm workers, the self-employed and a few smaller groups.</p></details>
+<details><summary><u>Is a strong jobs report good for stocks?</u></summary><p>Not always. More hiring is a good sign for the economy, but it can also make investors expect higher interest rates, and that can push stocks down.</p></details>
+<details><summary><u>Why do the numbers change later?</u></summary><p>The first count comes out before every employer has answered the survey. It is updated over the next two months, and again once a year.</p></details></div>
 <h2>Jobs report dates 2027</h2><ul class="rows"><li><time datetime="2027-01-08">Jan 8, 2027</time><div>December 2026</div><span class="">8:30 AM</span></li><li><time datetime="2027-02-05">Feb 5, 2027</time><div>January 2027</div><span class="">8:30 AM</span></li><li><time datetime="2027-03-05">Mar 5, 2027</time><div>February 2027</div><span class="">8:30 AM</span></li><li><time datetime="2027-04-02">Apr 2, 2027</time><div>March 2027</div><span class="">8:30 AM</span></li><li><time datetime="2027-05-07">May 7, 2027</time><div>April 2027</div><span class="">8:30 AM</span></li><li><time datetime="2027-06-04">Jun 4, 2027</time><div>May 2027</div><span class="">8:30 AM</span></li><li><time datetime="2027-07-02">Jul 2, 2027</time><div>June 2027</div><span class="">8:30 AM</span></li><li><time datetime="2027-08-06">Aug 6, 2027</time><div>July 2027</div><span class="">8:30 AM</span></li><li><time datetime="2027-09-03">Sep 3, 2027</time><div>August 2027</div><span class="">8:30 AM</span></li><li><time datetime="2027-10-08">Oct 8, 2027</time><div>September 2027</div><span class="">8:30 AM</span></li><li><time datetime="2027-11-05">Nov 5, 2027</time><div>October 2027</div><span class="">8:30 AM</span></li><li><time datetime="2027-12-03">Dec 3, 2027</time><div>November 2027</div><span class="">8:30 AM</span></li></ul>
 <h2>Hours and key dates</h2>
-<ul class="links"><li><a href="/market-holidays/">Market holidays</a></li><li><a href="/early-close/">Early close days</a></li><li><a href="/market-hours/">Market hours by time zone</a></li><li><a href="/after-hours/">Pre-market and after-hours</a></li><li><a href="/overnight-trading/">Overnight trading</a></li><li><a href="/weekends/">Weekends</a></li><li><a href="/fed-meetings/">Fed meeting dates</a></li><li><a href="/jobs-report/">Jobs report dates</a></li><li><a href="/cpi-report/">Inflation (CPI) dates</a></li></ul>
+<ul class="links"><li><a href="/market-holidays/">Market holidays</a></li><li><a href="/early-close/">Early close days</a></li><li><a href="/market-hours/">Market hours by time zone</a></li><li><a href="/after-hours/">Pre-market and after-hours</a></li><li><a href="/overnight-trading/">Overnight trading</a></li><li><a href="/weekends/">Weekends</a></li><li><a href="/fed-meetings/">Fed meeting dates</a></li><li><a href="/jobs-report/">Jobs report dates</a></li><li><a href="/cpi-report/">Inflation (CPI) dates</a></li><li><a href="/earnings/">Earnings dates</a></li></ul>
 <h2>Is it open on…?</h2>
 <ul class="links"><li><a href="/new-years-day/">New Year’s Day</a></li><li><a href="/mlk-day/">Martin Luther King Jr. Day</a></li><li><a href="/presidents-day/">Presidents’ Day</a></li><li><a href="/good-friday/">Good Friday</a></li><li><a href="/easter-monday/">Easter Monday</a></li><li><a href="/memorial-day/">Memorial Day</a></li><li><a href="/juneteenth/">Juneteenth</a></li><li><a href="/july-4th/">Fourth of July</a></li><li><a href="/labor-day/">Labor Day</a></li><li><a href="/columbus-day/">Columbus Day</a></li><li><a href="/veterans-day/">Veterans Day</a></li><li><a href="/thanksgiving/">Thanksgiving</a></li><li><a href="/black-friday/">Black Friday</a></li><li><a href="/christmas-eve/">Christmas Eve</a></li><li><a href="/christmas/">Christmas</a></li><li><a href="/new-years-eve/">New Year’s Eve</a></li></ul>
 </main>
