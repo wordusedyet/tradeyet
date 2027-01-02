@@ -17,10 +17,8 @@ function answer({d,m}){
   const end=closeAt(d);
   if(trades(d)&&m>=OPEN&&m<end)return{ans:"Yes",cls:"yes",why:EARLY[d]?`Closes early at ${clock(end)} ET`:`Closes at ${clock(end)} ET`,whyCls:EARLY[d]?"early":"",next:(EARLY[d]?EARLY[d]+" · ":"")+span(end-m)+" left",at:end,verb:"Closes"};
   if(trades(d)&&m<OPEN)return{ans:"No",cls:"no",why:`Opens today at ${clock(OPEN)} ET`,next:`In ${span(OPEN-m)}`,at:OPEN,verb:"Opens"};
-  let n=add(d,1);while(!trades(n))n=add(n,1);
   const why=HOLIDAYS[d]?`Closed for ${HOLIDAYS[d].replace(" (observed)","")}`:dow(d)%6===0?"Closed for the weekend":"Regular hours are over";
-  const day=n===add(d,1)?"tomorrow":fmt(n,{weekday:"long",month:"short",day:"numeric"});
-  return{ans:"No",cls:"no",why,next:`Opens ${day} at ${clock(OPEN)} ET`,at:OPEN,verb:"Opens"};
+  return{ans:"No",cls:"no",why,next:""};
 }
 // Extended trading (Nasdaq, NYSE Arca): overnight 9 PM-4 AM before each trading day, pre-market 4-9:30 AM, after-hours to 8 PM (5 PM on early-close days)
 const PRE=240,NIGHT=1260,lateEnd=d=>EARLY[d]?1020:1200;
@@ -33,8 +31,8 @@ function extended({d,m}){
   if(t&&m<lateEnd(d))return open("After-hours",lateEnd(d));
   let n=add(d,1);while(!trades(n))n=add(n,1);
   const eve=add(n,-1);
-  if(eve===d)return m>=NIGHT?open("Overnight",PRE):{on:false,text:`Overnight trading opens at ${clock(NIGHT)} ET`};
-  return{on:false,text:`Overnight trading opens ${eve===add(d,1)?"tomorrow":fmt(eve,{weekday:"long",month:"short",day:"numeric"})} at ${clock(NIGHT)} ET`};
+  if(eve===d)return m>=NIGHT?open("Overnight",PRE):{on:false,text:`Overnight trading begins at ${clock(NIGHT)} ET`};
+  return{on:false,text:`Overnight trading begins ${eve===add(d,1)?"tomorrow":fmt(eve,{weekday:"long",month:"short",day:"numeric"})} at ${clock(NIGHT)} ET`};
 }
 function weekOf(d){const w=dow(d),mon=add(d,w===6?2:w===0?1:1-w);return[0,1,2,3,4].map(i=>add(mon,i))}
 const marks=()=>[...Object.entries(HOLIDAYS).map(([d,name])=>({d,name,time:"Closed",cls:"no"})),...Object.entries(EARLY).map(([d,name])=>({d,name,time:"Closes 1 PM",cls:"early"}))];
