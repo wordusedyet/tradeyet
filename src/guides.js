@@ -50,7 +50,7 @@ export default function guides({t,M,state,full}){
 
   if(h)G.push({slug:"market-holidays",link:"Market holidays",title:`Stock Market Holidays ${year(h)}: Full List | TradeYet`,
     desc:`The next US stock market holiday is ${HOLIDAYS[h].replace(" (observed)","")}, ${full(h)}. See every day the NYSE and Nasdaq are closed.`,
-    h1:"When is the next stock market holiday?",when:"Next market holiday",ans:say(h),cls:"no",why:HOLIDAYS[h],next:"Closed all day",
+    h1:"When is the next stock market holiday?",when:"",ans:say(h),cls:"no",why:HOLIDAYS[h],next:"Closed all day",
     lead:"The NYSE and Nasdaq close for 10 holidays in a normal year. Columbus Day and Veterans Day are not on the list, even though they are federal holidays. Good Friday is on it, even though it is not a federal holiday.",
     more:byYear(hol,"Stock market holidays",d=>linked(HOLIDAYS[d]),d=>`<i>${wd(d)}</i>`,"no")+`\n<p class="lead">When a holiday lands on a Saturday, the market usually closes on Friday. When it lands on a Sunday, it closes on Monday. New Year’s Day on a Saturday gets no weekday off, which is why 2028 has only nine.</p>`});
   if(e)G.push({slug:"early-close",link:"Early close days",title:`Stock Market Early Close Days ${year(e)} | TradeYet`,
@@ -68,16 +68,16 @@ export default function guides({t,M,state,full}){
 <h2>All sessions, Eastern Time</h2>${plain([["Overnight","9:00 PM – 4:00 AM","Sunday to Thursday nights"],["Pre-market","4:00 AM – 9:30 AM"],["Regular hours","9:30 AM – 4:00 PM"],["After-hours","4:00 PM – 8:00 PM"]])}`});
   G.push({slug:"after-hours",link:"Pre-market and after-hours",title:"After-Hours and Pre-Market Trading Hours | TradeYet",
     desc:"After-hours trading runs 4:00 PM to 8:00 PM ET. Pre-market runs 4:00 AM to 9:30 AM ET, Monday to Friday.",
-    h1:"What are after-hours trading hours?",when:"After-hours trading",ans:"Starts 4:00 PM ET<br>Ends 8:00 PM ET",cls:"open times",why:"Pre-market: 4:00 to 9:30 AM ET",next:"On days the market is open",
+    h1:"What are after-hours trading hours?",when:"",ans:"Starts 4:00 PM ET<br>Ends 8:00 PM ET",cls:"open times",why:"Pre-market: 4:00 to 9:30 AM ET",next:"On days the market is open",
     lead:"You can trade many US stocks before and after regular hours if your broker allows it. Many brokers offer a shorter window than the full one, so check yours.",
     more:`<h2>Extended trading, Eastern Time</h2>${plain([["Pre-market","4:00 AM – 9:30 AM"],["After-hours","4:00 PM – 8:00 PM"],["After-hours on early-close days","1:00 PM – 5:00 PM"],["Overnight","9:00 PM – 4:00 AM","Sunday to Thursday nights"]])}
 <h2>What is different after hours?</h2><p class="lead">Fewer people are trading, so prices can jump around more and the gap between the buying and selling price is often wider. Many companies report earnings after the close, which is why prices often move then.</p>`});
   G.push({slug:"overnight-trading",link:"Overnight trading",title:"Is the Stock Market Open 24 Hours? Overnight Trading Hours | TradeYet",
     desc:"Not quite. US stocks can trade about 23 hours a day, five days a week. Overnight trading runs 9:00 PM to 4:00 AM ET, Sunday to Thursday nights.",
-    h1:"Is the stock market open 24 hours?",when:"",ans:"No",cls:"no",why:"Up to 23 hours a day on weekdays",next:"Pre-market 4:00 AM – 9:30 AM ET<br>Regular hours 9:30 AM – 4:00 PM ET<br>After-hours 4:00 PM – 8:00 PM ET",
+    h1:"Is the stock market open 24 hours?",when:"",ans:"No",cls:"no",why:"Up to 23 hours a day on weekdays",next:"Pre-market 4:00 AM – 9:30 AM ET<br>Regular hours 9:30 AM – 4:00 PM ET<br>After-hours 4:00 PM – 8:00 PM ET<br>Overnight 9:00 PM – 4:00 AM ET",
     lead:"Since December 6, 2026, Nasdaq and NYSE Arca have run an overnight session. Including pre-market, regular and after-hours trading, that makes 23 hours a day, five days a week.",
-    more:`<h2>The trading day, Eastern Time</h2>${plain([["Overnight","9:00 PM – 4:00 AM","Sunday to Thursday nights"],["Pre-market","4:00 AM – 9:30 AM"],["Regular hours","9:30 AM – 4:00 PM"],["After-hours","4:00 PM – 8:00 PM"],["Pause","8:00 PM – 9:00 PM"]])}
-<h2>When is there no overnight trading?</h2><p class="lead">Friday and Saturday nights, and the night before a market holiday.</p>
+    more:`<h2>When is trading paused?</h2><p class="lead">From 8:00 PM to 9:00 PM Eastern Time, Monday to Thursday. It also stops for the weekend, from Friday at 8:00 PM to Sunday at 9:00 PM, and for market holidays.</p>
+<h2>Which nights have overnight trading?</h2><p class="lead">Sunday through Thursday nights. There is no overnight trading the night before a market holiday.</p>
 <h2>Can I trade overnight?</h2><p class="lead">Only if your broker offers it, and not every stock may be available. Fewer people trade overnight, so prices can be worse and jump around more.</p>`});
   G.push({slug:"weekends",link:"Weekends",title:"Is the Stock Market Open on Weekends? Saturday and Sunday | TradeYet",
     desc:"No. The NYSE and Nasdaq are closed on Saturday and Sunday. Overnight trading starts Sunday at 9:00 PM ET.",
@@ -87,23 +87,23 @@ export default function guides({t,M,state,full}){
 <h2>Can I place an order on the weekend?</h2><p class="lead">Many brokers let you enter an order on the weekend. It waits until the market opens, and the price may be different by then.</p>`});
   if(f)G.push({slug:"fed-meetings",link:"Fed meeting dates",title:`Next Fed Meeting: ${year(f)} Fed Meeting Dates | TradeYet`,
     desc:`The next Fed rate decision is ${full(f)} at 2:00 PM ET. See all scheduled Fed meeting dates.`,
-    h1:"When is the next Fed meeting?",when:"Next rate decision",ans:say(f),cls:"yes",why:"at 2:00 PM ET",next:`Meeting dates: ${two(f)}, ${year(f)}`,
+    h1:"When is the next Fed meeting?",when:"",ans:say(f),cls:"yes",gray:1,why:"Decision at 2:00 PM ET",next:`Meeting dates: ${two(f)}, ${year(f)}`,
     lead:"",
     more:INFO.fed+byYear(fed,"Fed meetings in",d=>`Rate decision<small>Meeting ${two(d)}</small>`,()=>"2:00 PM")+(t.d<="2027-10-27"?`\n<p class="lead">The Fed also meets October 26–27, 2027, but plans to discuss long-term strategy, with no rate decision.</p>`:"")});
   if(j)G.push({slug:"jobs-report",link:"Jobs report dates",title:`Next Jobs Report: ${year(j)} Release Dates | TradeYet`,
     desc:`The next US jobs report is ${full(j)} at 8:30 AM ET, covering ${month(j)}.`,
-    h1:"When is the next jobs report?",when:"Next jobs report",ans:say(j),cls:"yes",why:"at 8:30 AM ET",next:`Covers ${month(j)}`,
+    h1:"When is the next jobs report?",when:"",ans:say(j),cls:"yes",gray:1,why:"at 8:30 AM ET",next:`Covers ${month(j)}`,
     lead:"",
     more:INFO.jobs+byYear(jobs,"Jobs report dates",month,()=>"8:30 AM")});
   if(c)G.push({slug:"cpi-report",link:"Inflation (CPI) dates",title:`Next CPI Report: ${year(c)} Inflation Release Dates | TradeYet`,
     desc:`The next CPI inflation report is ${full(c)} at 8:30 AM ET, covering ${month(c)}.`,
-    h1:"When is the next CPI inflation report?",when:"Next CPI report",ans:say(c),cls:"yes",why:"at 8:30 AM ET",next:`Covers ${month(c)}`,
+    h1:"When is the next CPI inflation report?",when:"",ans:say(c),cls:"yes",gray:1,why:"at 8:30 AM ET",next:`Covers ${month(c)}`,
     lead:"",
     more:INFO.cpi+byYear(cpi,"CPI release dates",month,()=>"8:30 AM")});
   const due=EARNINGS.filter(x=>x.d>=t.d),er=due[0];
   G.push({slug:"earnings",link:"Earnings dates",title:er?`Upcoming Earnings Dates ${year(er.d)}: Big Companies | TradeYet`:"Upcoming Earnings Dates: Big Companies | TradeYet",
     desc:er?`Next up: ${er.name} on ${full(er.d)}, ${er.time.toLowerCase()}. See confirmed earnings dates for big US companies.`:"Confirmed earnings dates for big US companies, and what earnings reports mean.",
-    h1:"Which big companies report earnings next?",when:"Next big earnings",ans:er?say(er.d):"Soon",cls:"yes",why:er?er.name:"No dates confirmed yet",next:er?er.time:"We add companies once they confirm",
+    h1:"Which big companies report earnings next?",when:"",ans:er?say(er.d):"Soon",cls:"yes",why:er?er.name:"No dates confirmed yet",next:er?er.time:"We add companies once they confirm",
     lead:"",more:INFO.earnings+(er?`<h2>Confirmed earnings dates</h2><ul class="rows">${due.map(x=>row({...x,long:1},t.d)).join("")}</ul>`:"")});
   return G;
 }
