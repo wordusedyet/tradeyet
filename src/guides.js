@@ -81,7 +81,7 @@ export default function guides({t,M,state,full}){
 <h2>Can I trade overnight?</h2><p class="lead">Only if your broker offers it, and not every stock may be available. Fewer people trade overnight, so prices can be worse and jump around more.</p>`});
   G.push({slug:"weekends",link:"Weekends",title:"Is the Stock Market Open on Weekends? Saturday and Sunday | TradeYet",
     desc:"No. The NYSE and Nasdaq are closed on Saturday and Sunday. Overnight trading starts Sunday at 9:00 PM ET.",
-    h1:"Is the stock market open on weekends?",when:"Saturday and Sunday",ans:"No",cls:"no",why:"Closed Saturday and Sunday",next:"Regular hours resume Monday at 9:30 AM ET",
+    h1:"Is the stock market open on weekends?",when:"",ans:"No",cls:"no",why:"Closed Saturday and Sunday",next:"Regular hours resume Monday at 9:30 AM ET",
     lead:"The NYSE and Nasdaq do not have regular trading on Saturday or Sunday. If Monday is a market holiday, regular trading resumes on Tuesday.",
     more:`<h2>Weekend trading, Eastern Time</h2>${plain([["Friday","Ends 8:00 PM","After-hours trading"],["Saturday","Closed"],["Sunday","Opens 9:00 PM","Overnight trading only, when Monday is a trading day"]])}
 <h2>Can I place an order on the weekend?</h2><p class="lead">Many brokers let you enter an order on the weekend. It waits until the market opens, and the price may be different by then.</p>`});
