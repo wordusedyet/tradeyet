@@ -43,7 +43,7 @@ h2{margin-top:28px}
 #ext{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 #ext{text-wrap:balance}
 #ext.on{color:var(--early);font-weight:600}
-#strip{margin:14px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;text-align:center;font-size:13px;font-weight:500;color:var(--mute)}
+#strip{margin:14px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;font-weight:500;color:var(--mute)}
 #strip b{display:block;font-size:20px;line-height:1.2;color:var(--ink)}
 #strip i{display:block;height:4px;border-radius:2px;margin:6px 0;background:currentColor}
 #strip .now,#strip .now span{color:var(--ink)}
@@ -80,6 +80,9 @@ footer p{margin:0}
 #ans.long{font-size:64px;line-height:88px;white-space:nowrap}
 details .links{margin:0 0 10px}
 #ans.xl{font-size:52px;letter-spacing:-2px}
+#strip div{padding:6px 4px;border:2px solid transparent;border-radius:12px}
+#strip .now{border-color:var(--ink)}
+@media(max-width:350px){#strip{font-size:12px;gap:2px}}
 </style>
 </head>
 <body>

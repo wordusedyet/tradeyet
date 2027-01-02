@@ -34,7 +34,7 @@ function extended({d,m}){
   let n=add(d,1);while(!trades(n))n=add(n,1);
   const eve=add(n,-1);
   if(eve===d)return m>=NIGHT?open("Overnight",PRE):{on:false,text:`Overnight trading opens at ${clock(NIGHT)} ET`};
-  return{on:false,text:`Overnight trading opens ${eve===add(d,1)?"tomorrow":fmt(eve,{weekday:"long"})} at ${clock(NIGHT)} ET`};
+  return{on:false,text:`Overnight trading opens ${eve===add(d,1)?"tomorrow":fmt(eve,{weekday:"long",month:"short",day:"numeric"})} at ${clock(NIGHT)} ET`};
 }
 function weekOf(d){const w=dow(d),mon=add(d,w===6?2:w===0?1:1-w);return[0,1,2,3,4].map(i=>add(mon,i))}
 const marks=()=>[...Object.entries(HOLIDAYS).map(([d,name])=>({d,name,time:"Closed",cls:"no"})),...Object.entries(EARLY).map(([d,name])=>({d,name,time:"Closes 1 PM",cls:"early"}))];
@@ -48,7 +48,7 @@ function lists(t){
   const lastYear=Math.max(+t.d.slice(0,4)+1,2028);
   return{key:t.d+done,
     weekTitle:dow(t.d)%6===0?"Next week in the market":"This week in the market",
-    strip:wk.map(d=>{const s=HOLIDAYS[d]?["Closed","no"]:EARLY[d]?["1 PM","early"]:["Open","yes"];if(d===t.d&&done)s[0]="Done";return`<div class="${d===t.d?"now":""}"><span>${d===t.d?"Today":fmt(d,{weekday:"short"})}</span><b>${+d.slice(8)}</b><i class="${s[1]}"></i><span class="${s[1]==="yes"?"":s[1]}">${s[0]}</span></div>`}).join(""),
+    strip:wk.map(d=>{const s=HOLIDAYS[d]?["Closed","no"]:EARLY[d]?["1 PM","early"]:["Open","yes"];if(d===t.d&&done)s[0]="Done";return`<div${d===t.d?' class="now" aria-current="date"':""}><span>${fmt(d,{weekday:"short"})}</span><b>${+d.slice(8)}</b><i class="${s[1]}"></i><span class="${s[1]==="yes"?"":s[1]}">${s[0]}</span></div>`}).join(""),
     week:inWk.map(e=>row(e,t.d)).join("")||'<li class="mute">No big dates. A normal trading week.</li>',
     earn:er.map(e=>row(e,t.d)).join(""),
     tba:anyEr?(er.length?TBA:"This week’s reports are listed above. "+TBA):"No big names have announced dates yet",

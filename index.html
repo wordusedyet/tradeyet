@@ -42,7 +42,7 @@ h2{margin-top:28px}
 #ext{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 #ext{text-wrap:balance}
 #ext.on{color:var(--early);font-weight:600}
-#strip{margin:14px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;text-align:center;font-size:13px;font-weight:500;color:var(--mute)}
+#strip{margin:14px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;font-weight:500;color:var(--mute)}
 #strip b{display:block;font-size:20px;line-height:1.2;color:var(--ink)}
 #strip i{display:block;height:4px;border-radius:2px;margin:6px 0;background:currentColor}
 #strip .now,#strip .now span{color:var(--ink)}
@@ -79,6 +79,9 @@ footer p{margin:0}
 #ans.long{font-size:64px;line-height:88px;white-space:nowrap}
 details .links{margin:0 0 10px}
 #ans.xl{font-size:52px;letter-spacing:-2px}
+#strip div{padding:6px 4px;border:2px solid transparent;border-radius:12px}
+#strip .now{border-color:var(--ink)}
+@media(max-width:350px){#strip{font-size:12px;gap:2px}}
 </style>
 </head>
 <body>
@@ -95,7 +98,7 @@ details .links{margin:0 0 10px}
 </section>
 
 <h2 id="weekTitle">This week in the market</h2>
-<div id="strip"><div class=""><span>Mon</span><b>28</b><i class="yes"></i><span class="">Open</span></div><div class=""><span>Tue</span><b>29</b><i class="yes"></i><span class="">Open</span></div><div class=""><span>Wed</span><b>30</b><i class="yes"></i><span class="">Open</span></div><div class=""><span>Thu</span><b>31</b><i class="yes"></i><span class="">Open</span></div><div class="now"><span>Today</span><b>1</b><i class="no"></i><span class="no">Closed</span></div></div>
+<div id="strip"><div><span>Mon</span><b>28</b><i class="yes"></i><span class="">Open</span></div><div><span>Tue</span><b>29</b><i class="yes"></i><span class="">Open</span></div><div><span>Wed</span><b>30</b><i class="yes"></i><span class="">Open</span></div><div><span>Thu</span><b>31</b><i class="yes"></i><span class="">Open</span></div><div class="now" aria-current="date"><span>Fri</span><b>1</b><i class="no"></i><span class="no">Closed</span></div></div>
 <ul class="rows" id="week"><li class="past"><time datetime="2026-12-30">Wed, Dec 30</time><div>Fed meeting minutes<small>From the Dec 8–9 meeting</small></div><span class="">2:00 PM</span></li><li><time datetime="2027-01-01">Fri, Jan 1</time><div>New Year’s Day</div><span class="no">Closed</span></li></ul>
 
 <h2>Notable earnings</h2>
@@ -188,7 +191,7 @@ function extended({d,m}){
   let n=add(d,1);while(!trades(n))n=add(n,1);
   const eve=add(n,-1);
   if(eve===d)return m>=NIGHT?open("Overnight",PRE):{on:false,text:`Overnight trading opens at ${clock(NIGHT)} ET`};
-  return{on:false,text:`Overnight trading opens ${eve===add(d,1)?"tomorrow":fmt(eve,{weekday:"long"})} at ${clock(NIGHT)} ET`};
+  return{on:false,text:`Overnight trading opens ${eve===add(d,1)?"tomorrow":fmt(eve,{weekday:"long",month:"short",day:"numeric"})} at ${clock(NIGHT)} ET`};
 }
 function weekOf(d){const w=dow(d),mon=add(d,w===6?2:w===0?1:1-w);return[0,1,2,3,4].map(i=>add(mon,i))}
 const marks=()=>[...Object.entries(HOLIDAYS).map(([d,name])=>({d,name,time:"Closed",cls:"no"})),...Object.entries(EARLY).map(([d,name])=>({d,name,time:"Closes 1 PM",cls:"early"}))];
@@ -202,7 +205,7 @@ function lists(t){
   const lastYear=Math.max(+t.d.slice(0,4)+1,2028);
   return{key:t.d+done,
     weekTitle:dow(t.d)%6===0?"Next week in the market":"This week in the market",
-    strip:wk.map(d=>{const s=HOLIDAYS[d]?["Closed","no"]:EARLY[d]?["1 PM","early"]:["Open","yes"];if(d===t.d&&done)s[0]="Done";return`<div class="${d===t.d?"now":""}"><span>${d===t.d?"Today":fmt(d,{weekday:"short"})}</span><b>${+d.slice(8)}</b><i class="${s[1]}"></i><span class="${s[1]==="yes"?"":s[1]}">${s[0]}</span></div>`}).join(""),
+    strip:wk.map(d=>{const s=HOLIDAYS[d]?["Closed","no"]:EARLY[d]?["1 PM","early"]:["Open","yes"];if(d===t.d&&done)s[0]="Done";return`<div${d===t.d?' class="now" aria-current="date"':""}><span>${fmt(d,{weekday:"short"})}</span><b>${+d.slice(8)}</b><i class="${s[1]}"></i><span class="${s[1]==="yes"?"":s[1]}">${s[0]}</span></div>`}).join(""),
     week:inWk.map(e=>row(e,t.d)).join("")||'<li class="mute">No big dates. A normal trading week.</li>',
     earn:er.map(e=>row(e,t.d)).join(""),
     tba:anyEr?(er.length?TBA:"This week’s reports are listed above. "+TBA):"No big names have announced dates yet",
