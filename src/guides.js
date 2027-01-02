@@ -55,7 +55,7 @@ export default function guides({t,M,state,full}){
     more:byYear(hol,"Stock market holidays",d=>linked(HOLIDAYS[d]),d=>`<i>${wd(d)}</i>`,"no")+`\n<p class="lead">When a holiday lands on a Saturday, the market usually closes on Friday. When it lands on a Sunday, it closes on Monday. New Year’s Day on a Saturday gets no weekday off, which is why 2028 has only nine.</p>`});
   if(e)G.push({slug:"early-close",link:"Early close days",title:`Stock Market Early Close Days ${year(e)} | TradeYet`,
     desc:`The next early close for the US stock market is ${full(e)}. The NYSE and Nasdaq close at 1:00 PM ET.`,
-    h1:"When does the stock market close early?",when:"Next early close",ans:say(e),cls:"early",why:EARLY[e],next:"Closes at 1:00 PM ET",
+    h1:"When does the stock market close early?",when:"",ans:say(e),cls:"early",why:EARLY[e],next:"Closes at 1:00 PM ET",
     lead:"On a few days a year, the NYSE and Nasdaq open at 9:30 AM as usual but close at 1:00 PM Eastern Time. After-hours trading then ends at 5:00 PM instead of 8:00 PM.",
     more:byYear(early,"Early closes in",d=>EARLY[d]==="Day before July 4"?EARLY[d]:linked(EARLY[d]),()=>"1:00 PM","early")+`\n<p class="lead">The day after Thanksgiving is always an early close. The days before July 4 and Christmas are early closes only in some years, depending on where the holiday lands.</p>`});
   const Z=[["Eastern","America/New_York"],["Central","America/Chicago"],["Mountain","America/Denver"],["Pacific","America/Los_Angeles"],["Alaska","America/Anchorage"]],V=[["Arizona","America/Phoenix"],["Hawaii","Pacific/Honolulu"]];
