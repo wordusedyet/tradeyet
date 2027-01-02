@@ -29,8 +29,7 @@ const page=({path,title,desc,body,js})=>`<!DOCTYPE html>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="TradeYet">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 ${src("style.css")}</style>
 </head>
@@ -123,6 +122,19 @@ const l=M.lists({d:t.d,m:0});
 const KEYLINKS=plain(G.filter(g=>!["market-holidays","early-close"].includes(g.slug)).map(g=>[g.slug,g.link]));
 const fill={...l,LOGO,KEYLINKS};
 write("index.html",page({path:"/",title:"Is the Stock Market Open? Live Yes or No | TradeYet",desc:"Is the US stock market open right now? Yes or no, plus overnight and after-hours status, market holidays, early closes and this week’s key dates.",body:src("home.html").replace(/\{\{(\w+)\}\}/g,(_,k)=>{if(!(k in fill))throw Error(k);return fill[k]}),js:dates+logic+src("page.js")}));
+write("privacy/index.html",page({path:"/privacy/",title:"Privacy and Disclaimer | TradeYet",desc:"TradeYet has no accounts, ads or cookies. This site is for general information only and is not financial advice.",body:`<main>
+${LOGO}
+<h1>Privacy and disclaimer</h1>
+<h2>Privacy</h2>
+<p class="lead">TradeYet has no accounts, ads or cookies, and we don’t sell or collect your personal information. Our host, GitHub, may log basic details such as your internet address to keep the site running.</p>
+<p class="lead">Links to other sites, such as Ko-fi, follow those sites’ own privacy policies.</p>
+<h2>Please double-check</h2>
+<p class="lead">This site is for general information only and is not financial advice. We work to keep it accurate, but dates and hours can change and mistakes can happen. Check with your broker or the exchange before you trade. You use this site at your own risk.</p>
+<p class="lead">TradeYet is not affiliated with the NYSE, Nasdaq or any company or agency named here.</p>
+<p class="lead mute">Last updated January 1, 2027</p>
+<a class="btn" href="/">Is the market open right now?</a>
+</main>`}));
+paths.push("/privacy/");
 write("404.html",page({path:"/404.html",title:"Page not found | TradeYet",desc:"Page not found.",body:`<main>${LOGO}<h1>That page doesn’t exist.</h1><a class="btn" href="/">Is the market open right now?</a></main>`}).replace("<title>",'<meta name="robots" content="noindex">\n<title>'));
 write("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`<url><loc>${SITE}${p}</loc><lastmod>${t.d}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
