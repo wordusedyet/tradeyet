@@ -61,14 +61,14 @@ export default function guides({t,M,state,full}){
   const Z=[["Eastern","America/New_York"],["Central","America/Chicago"],["Mountain","America/Denver"],["Pacific","America/Los_Angeles"],["Alaska","America/Anchorage"]],V=[["Arizona","America/Phoenix"],["Hawaii","Pacific/Honolulu"]];
   G.push({slug:"market-hours",link:"Market hours by time zone",title:"What Time Does the Stock Market Open and Close? | TradeYet",
     desc:"The US stock market opens at 9:30 AM and closes at 4:00 PM Eastern Time, Monday to Friday. See the hours in your time zone.",
-    h1:"What time does the stock market open and close?",when:"Open Monday to Friday",ans:"Opens 9:30 AM ET<br>Closes 4:00 PM ET",cls:"yes times",why:"",next:"Except market holidays and early closes",
+    h1:"What time does the stock market open and close?",when:"Open Monday to Friday",ans:"Opens 9:30 AM ET<br>Closes 4:00 PM ET",cls:"open times",why:"",next:"Except market holidays and early closes",
     lead:"Regular hours for the NYSE and Nasdaq are 9:30 AM to 4:00 PM Eastern Time. The market does not close for lunch.",
     more:`<h2>Market hours by time zone</h2>${plain(Z.map(([n,z])=>[n,zone(z,"w")]))}
 <h2>Places that don’t change clocks</h2>${plain(V.flatMap(([n,z])=>[[n,zone(z,"w"),"November to March"],[n,zone(z,"s"),"March to November"]]))}
 <h2>All sessions, Eastern Time</h2>${plain([["Overnight","9:00 PM – 4:00 AM","Sunday to Thursday nights"],["Pre-market","4:00 AM – 9:30 AM"],["Regular hours","9:30 AM – 4:00 PM"],["After-hours","4:00 PM – 8:00 PM"]])}`});
   G.push({slug:"after-hours",link:"Pre-market and after-hours",title:"After-Hours and Pre-Market Trading Hours | TradeYet",
     desc:"After-hours trading runs 4:00 PM to 8:00 PM ET. Pre-market runs 4:00 AM to 9:30 AM ET, Monday to Friday.",
-    h1:"What are after-hours trading hours?",when:"After-hours trading",ans:"Starts 4:00 PM ET<br>Ends 8:00 PM ET",cls:"yes times",why:"Pre-market: 4:00 to 9:30 AM ET",next:"On days the market is open",
+    h1:"What are after-hours trading hours?",when:"After-hours trading",ans:"Starts 4:00 PM ET<br>Ends 8:00 PM ET",cls:"open times",why:"Pre-market: 4:00 to 9:30 AM ET",next:"On days the market is open",
     lead:"You can trade many US stocks before and after regular hours if your broker allows it. Many brokers offer a shorter window than the full one, so check yours.",
     more:`<h2>Extended trading, Eastern Time</h2>${plain([["Pre-market","4:00 AM – 9:30 AM"],["After-hours","4:00 PM – 8:00 PM"],["After-hours on early-close days","1:00 PM – 5:00 PM"],["Overnight","9:00 PM – 4:00 AM","Sunday to Thursday nights"]])}
 <h2>What is different after hours?</h2><p class="lead">Fewer people are trading, so prices can jump around more and the gap between the buying and selling price is often wider. Many companies report earnings after the close, which is why prices often move then.</p>`});
