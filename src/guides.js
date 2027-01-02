@@ -36,7 +36,7 @@ earnings:about("What are earnings?","Earnings reports are how public companies s
 ["Why is a company missing?","We add a company once it confirms its date. Dates can change, so check the company’s investor page before you count on one."]])};
 export default function guides({t,M,state,full}){
   const {fmt,row,linked,HOLIDAYS,EARLY,EVENTS,EARNINGS}=M;
-  const big=d=>fmt(d,{month:"short",day:"numeric"}),year=d=>d.slice(0,4),wd=d=>fmt(d,{weekday:"long"});
+  const big=d=>fmt(d,{month:"short",day:"numeric"}),nth=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th"),say=d=>`${fmt(d,{weekday:"long"})}<br>${fmt(d,{month:"long"})} ${nth(+d.slice(8))}`,year=d=>d.slice(0,4),wd=d=>fmt(d,{weekday:"long"});
   const next=ds=>ds.filter(d=>d>=t.d).sort()[0];
   const plain=rows=>`<ul class="rows">${rows.map(([a,b,s])=>`<li><div>${a}${s?`<small>${s}</small>`:""}</div><span>${b}</span></li>`).join("")}</ul>`;
   const table=(ds,name,time,cls="")=>`<ul class="rows">${ds.filter(d=>d>=t.d).map(d=>row({d,long:1,name:name(d),time:time(d),cls},t.d)).join("")}</ul>`;
@@ -50,12 +50,12 @@ export default function guides({t,M,state,full}){
 
   if(h)G.push({slug:"market-holidays",link:"Market holidays",title:`Stock Market Holidays ${year(h)}: Full List | TradeYet`,
     desc:`The next US stock market holiday is ${HOLIDAYS[h].replace(" (observed)","")}, ${full(h)}. See every day the NYSE and Nasdaq are closed.`,
-    h1:"When is the next stock market holiday?",when:"Next market holiday",ans:big(h),cls:"no",why:HOLIDAYS[h],next:`${wd(h)} · Closed all day`,
+    h1:"When is the next stock market holiday?",when:"Next market holiday",ans:say(h),cls:"no",why:HOLIDAYS[h],next:"Closed all day",
     lead:"The NYSE and Nasdaq close for 10 holidays in a normal year. Columbus Day and Veterans Day are not on the list, even though they are federal holidays. Good Friday is on it, even though it is not a federal holiday.",
     more:byYear(hol,"Stock market holidays",d=>linked(HOLIDAYS[d]),d=>`<i>${wd(d)}</i>`,"no")+`\n<p class="lead">When a holiday lands on a Saturday, the market usually closes on Friday. When it lands on a Sunday, it closes on Monday. New Year’s Day on a Saturday gets no weekday off, which is why 2028 has only nine.</p>`});
   if(e)G.push({slug:"early-close",link:"Early close days",title:`Stock Market Early Close Days ${year(e)} | TradeYet`,
     desc:`The next early close for the US stock market is ${full(e)}. The NYSE and Nasdaq close at 1:00 PM ET.`,
-    h1:"When does the stock market close early?",when:"Next early close",ans:big(e),cls:"early",why:EARLY[e],next:`${wd(e)} · Closes at 1:00 PM ET`,
+    h1:"When does the stock market close early?",when:"Next early close",ans:say(e),cls:"early",why:EARLY[e],next:"Closes at 1:00 PM ET",
     lead:"On a few days a year, the NYSE and Nasdaq open at 9:30 AM as usual but close at 1:00 PM Eastern Time. After-hours trading then ends at 5:00 PM instead of 8:00 PM.",
     more:byYear(early,"Early closes in",d=>EARLY[d]==="Day before July 4"?EARLY[d]:linked(EARLY[d]),()=>"1:00 PM","early")+`\n<p class="lead">The day after Thanksgiving is always an early close. The days before July 4 and Christmas are early closes only in some years, depending on where the holiday lands.</p>`});
   const Z=[["Eastern","America/New_York"],["Central","America/Chicago"],["Mountain","America/Denver"],["Pacific","America/Los_Angeles"],["Alaska","America/Anchorage"]],V=[["Arizona","America/Phoenix"],["Hawaii","Pacific/Honolulu"]];
@@ -87,23 +87,23 @@ export default function guides({t,M,state,full}){
 <h2>Can I place an order on the weekend?</h2><p class="lead">Many brokers let you enter an order on the weekend. It waits until the market opens, and the price may be different by then.</p>`});
   if(f)G.push({slug:"fed-meetings",link:"Fed meeting dates",title:`Next Fed Meeting: ${year(f)} Fed Meeting Dates | TradeYet`,
     desc:`The next Fed rate decision is ${full(f)} at 2:00 PM ET. See all scheduled Fed meeting dates.`,
-    h1:"When is the next Fed meeting?",when:"Next rate decision",ans:big(f),cls:"yes",why:`${wd(f)} at 2:00 PM ET`,next:`Meeting dates: ${two(f)}, ${year(f)}`,
+    h1:"When is the next Fed meeting?",when:"Next rate decision",ans:say(f),cls:"yes",why:"at 2:00 PM ET",next:`Meeting dates: ${two(f)}, ${year(f)}`,
     lead:"",
     more:INFO.fed+byYear(fed,"Fed meetings in",d=>`Rate decision<small>Meeting ${two(d)}</small>`,()=>"2:00 PM")+(t.d<="2027-10-27"?`\n<p class="lead">The Fed also meets October 26–27, 2027, but plans to discuss long-term strategy, with no rate decision.</p>`:"")});
   if(j)G.push({slug:"jobs-report",link:"Jobs report dates",title:`Next Jobs Report: ${year(j)} Release Dates | TradeYet`,
     desc:`The next US jobs report is ${full(j)} at 8:30 AM ET, covering ${month(j)}.`,
-    h1:"When is the next jobs report?",when:"Next jobs report",ans:big(j),cls:"yes",why:`${wd(j)} at 8:30 AM ET`,next:`Covers ${month(j)}`,
+    h1:"When is the next jobs report?",when:"Next jobs report",ans:say(j),cls:"yes",why:"at 8:30 AM ET",next:`Covers ${month(j)}`,
     lead:"",
     more:INFO.jobs+byYear(jobs,"Jobs report dates",month,()=>"8:30 AM")});
   if(c)G.push({slug:"cpi-report",link:"Inflation (CPI) dates",title:`Next CPI Report: ${year(c)} Inflation Release Dates | TradeYet`,
     desc:`The next CPI inflation report is ${full(c)} at 8:30 AM ET, covering ${month(c)}.`,
-    h1:"When is the next CPI inflation report?",when:"Next CPI report",ans:big(c),cls:"yes",why:`${wd(c)} at 8:30 AM ET`,next:`Covers ${month(c)}`,
+    h1:"When is the next CPI inflation report?",when:"Next CPI report",ans:say(c),cls:"yes",why:"at 8:30 AM ET",next:`Covers ${month(c)}`,
     lead:"",
     more:INFO.cpi+byYear(cpi,"CPI release dates",month,()=>"8:30 AM")});
   const due=EARNINGS.filter(x=>x.d>=t.d),er=due[0];
   G.push({slug:"earnings",link:"Earnings dates",title:er?`Upcoming Earnings Dates ${year(er.d)}: Big Companies | TradeYet`:"Upcoming Earnings Dates: Big Companies | TradeYet",
     desc:er?`Next up: ${er.name} on ${full(er.d)}, ${er.time.toLowerCase()}. See confirmed earnings dates for big US companies.`:"Confirmed earnings dates for big US companies, and what earnings reports mean.",
-    h1:"Which big companies report earnings next?",when:"Next big earnings",ans:er?big(er.d):"Soon",cls:"yes",why:er?er.name:"No dates confirmed yet",next:er?`${wd(er.d)}, ${er.time.toLowerCase()}`:"We add companies once they confirm",
+    h1:"Which big companies report earnings next?",when:"Next big earnings",ans:er?say(er.d):"Soon",cls:"yes",why:er?er.name:"No dates confirmed yet",next:er?er.time:"We add companies once they confirm",
     lead:"",more:INFO.earnings+(er?`<h2>Confirmed earnings dates</h2><ul class="rows">${due.map(x=>row({...x,long:1},t.d)).join("")}</ul>`:"")});
   return G;
 }

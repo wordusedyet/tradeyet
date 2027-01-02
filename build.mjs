@@ -108,7 +108,7 @@ ${LOGO}
 <h1>${g.h1}</h1>
 <section id="box" aria-label="Answer">
 <div id="when">${g.when}</div>
-<div id="ans" class="${g.cls}${g.ans.length>7?" long xl":g.ans.length>3?" long":""}">${g.ans}</div>
+<div id="ans" class="${g.cls}${g.ans.includes("<br>")?" date":g.ans.length>7?" long xl":g.ans.length>3?" long":""}">${g.ans}</div>
 <div id="why">${g.why}</div>
 <div id="next">${g.next}</div>
 </section>

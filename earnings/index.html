@@ -85,6 +85,7 @@ details .rows{margin:4px 0 14px}
 @media(max-width:350px){#days li,.rows li{font-size:13.5px;gap:8px;padding:9px}.rows time{width:90px}#days li{font-size:13px;gap:6px}#days li>span{font-size:13px}.btn{font-size:15px}}
 #days i,.rows i{font-style:normal;font-weight:400;color:var(--mute)}#days i{white-space:nowrap;font-size:.94em}
 @media(max-width:350px){#days time{width:74px}}
+@media(max-width:350px){#box #ans.date{font-size:31px}}
 @media(min-width:351px) and (max-width:374px){#days li{font-size:14px;gap:7px}#days time{width:79px}}
 #days time{font-weight:700}
 #days p,.rows div{font-weight:400}
@@ -95,6 +96,7 @@ details .rows{margin:4px 0 14px}
 #days li:not(:has(p+p)) a::after{content:"";position:absolute;inset:0;border-radius:10px}
 #days li:has(a):hover:not(.now){border-color:var(--yes)}
 .qa{margin-top:6px}.qa summary{min-height:44px;padding:8px 0;justify-content:flex-start;font-size:15px;font-weight:600}.qa p{font-size:16px}
+#ans.date{margin:6px 0 2px;font-size:36px;line-height:1.15;letter-spacing:-1px}
 </style>
 </head>
 <body>
@@ -103,9 +105,9 @@ details .rows{margin:4px 0 14px}
 <h1>Which big companies report earnings next?</h1>
 <section id="box" aria-label="Answer">
 <div id="when">Next big earnings</div>
-<div id="ans" class="yes long">Jan 14</div>
+<div id="ans" class="yes date">Thursday<br>January 14th</div>
 <div id="why">JPMorgan, Citi, Wells Fargo</div>
-<div id="next">Thursday, before open</div>
+<div id="next">Before open</div>
 </section>
 <a class="btn" href="/">Is the market open right now?</a>
 <h2>What are earnings?</h2><p class="lead">Earnings reports are how public companies show investors how business is going: how much they sold, how much they made and what they expect next. Most big US companies report four times a year.</p>
