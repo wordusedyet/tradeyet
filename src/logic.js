@@ -15,7 +15,7 @@ function eastern(date){
 function answer({d,m}){
   if(d>LAST)return{ans:"?",cls:"early",why:"Dates need an update",next:"Check nyse.com for today’s hours"};
   const end=closeAt(d);
-  if(trades(d)&&m>=OPEN&&m<end)return{ans:"Yes",cls:"yes",why:EARLY[d]?`Closes early at ${clock(end)} ET`:`Closes at ${clock(end)} ET`,whyCls:EARLY[d]?"early":"",next:(EARLY[d]?EARLY[d]+" · ":"")+span(end-m)+" left",at:end,verb:"Closes"};
+  if(trades(d)&&m>=OPEN&&m<end)return{ans:"Yes",cls:"open",why:EARLY[d]?`Closes early at ${clock(end)} ET`:`Closes at ${clock(end)} ET`,whyCls:EARLY[d]?"early":"",next:(EARLY[d]?EARLY[d]+" · ":"")+span(end-m)+" left",at:end,verb:"Closes"};
   if(trades(d)&&m<OPEN)return{ans:"No",cls:"no",why:`Opens today at ${clock(OPEN)} ET`,next:`In ${span(OPEN-m)}`,at:OPEN,verb:"Opens"};
   const why=HOLIDAYS[d]?`Closed for ${HOLIDAYS[d].replace(" (observed)","")}`:dow(d)%6===0?"Closed for the weekend":"Regular hours are over";
   return{ans:"No",cls:"no",why,next:""};
@@ -44,7 +44,7 @@ function agenda(t){
   for(let d=add(t.d,1);days.length<11;d=add(d,1))if(dow(d)%6)days.push(d);
   return days.map((d,i)=>{
     const ev=[...(HOLIDAYS[d]?[{name:HOLIDAYS[d]}]:[]),...(EARLY[d]?[{name:EARLY[d]}]:[]),...EVENTS.filter(e=>e.d===d),...EARNINGS.filter(e=>e.d===d).map(e=>({name:e.name,time:"Earnings, "+e.time.toLowerCase()}))];
-    const wknd=dow(d)%6===0,s=HOLIDAYS[d]||wknd?["Closed","no"]:d===t.d&&t.m>=closeAt(d)?["Done","mute"]:EARLY[d]?["1 PM close","early"]:["Open","yes"];
+    const wknd=dow(d)%6===0,s=HOLIDAYS[d]||wknd?["Closed","no"]:d===t.d&&t.m>=closeAt(d)?["Done","mute"]:EARLY[d]?["1 PM close","early"]:["Open","open"];
     return(i&&dow(d)===1&&!(off&&days[i-1]===t.d)?'<li class="wk">Weekend</li>':"")+`<li${d===t.d?' class="now" aria-current="date"':""}><time datetime="${d}"><b>${fmt(d,{weekday:"short"})}</b> ${fmt(d,{month:"short",day:"numeric"})}</time><div>${wknd?"<p>Weekend</p>":ev.map(e=>`<p>${e.name}${e.time?`<small>${e.time}</small>`:""}</p>`).join("")}</div><span class="${s[1]}">${s[0]}</span></li>`;
   }).join("");
 }

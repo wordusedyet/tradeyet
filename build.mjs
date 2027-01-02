@@ -67,7 +67,7 @@ const PAGES=[
 ["christmas-eve","Christmas Eve",fixed("12-24")],
 ["christmas","Christmas",named("Christmas"),"When December 25 falls on a weekend, the market closes on the nearest weekday."],
 ["new-years-eve","New Year’s Eve",fixed("12-31"),"New Year’s Eve is not a stock market holiday."]];
-const state=d=>HOLIDAYS[d]?["No","no","Closed"]:dow(d)%6===0?["No","no","Weekend"]:EARLY[d]?["Yes","early","Closes 1 PM"]:["Yes","yes","Open"];
+const state=d=>HOLIDAYS[d]?["No","no","Closed"]:dow(d)%6===0?["No","no","Weekend"]:EARLY[d]?["Yes","early","Closes 1 PM"]:["Yes","open","Open"];
 const LINKS='<ul class="links">'+PAGES.map(([s,n])=>`<li><a href="/${s}/">${n.replace(/^the /,"")}</a></li>`).join("")+"</ul>";
 const G=guides({t,M,state,full});
 const GUIDES='<ul class="links">'+G.map(g=>`<li><a href="/${g.slug}/">${g.link}</a></li>`).join("")+"</ul>";
@@ -87,7 +87,7 @@ ${LOGO}
 <h1>${q}</h1>
 <section id="box" aria-label="Answer">
 <div id="when">${fmt(d,{weekday:"short",month:"short",day:"numeric",year:"numeric"})}</div>
-<div id="ans" class="${ans==="Yes"?"yes":"no"}">${ans}</div>
+<div id="ans" class="${ans==="Yes"?"open":"no"}">${ans}</div>
 <div id="why" class="${cls==="early"?"early":""}">${why}</div>
 <div id="next">${next}</div>
 </section>
