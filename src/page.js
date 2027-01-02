@@ -10,8 +10,8 @@ function draw(){
   const here=real.getHours()*60+real.getMinutes(),off=((here-t.m)%1440+2160)%1440-720;
   $("local").textContent=off&&a.at!=null?`${a.verb} at ${clock((a.at+off+1440)%1440)} your time`:"";
   const l=lists(t);if(drawn===l.key)return;drawn=l.key;
-  for(const k of["strip","week","earn","soon","hols"])$(k).innerHTML=l[k];
-  $("weekTitle").textContent=l.weekTitle;$("tba").textContent=l.tba;
+  for(const k of["weeks","dates","earn","hols"])$(k).innerHTML=l[k];
+  $("tba").textContent=l.tba;
 }
 draw();setInterval(draw,10000);
 document.addEventListener("visibilitychange",()=>document.hidden||draw());

@@ -41,17 +41,20 @@ const marks=()=>[...Object.entries(HOLIDAYS).map(([d,name])=>({d,name,time:"Clos
 const byDay=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
 
 const row=(e,today)=>`<li${e.d<today?' class="past"':""}><time datetime="${e.d}">${e.long?fmt(e.d,{month:"short",day:"numeric",year:"numeric"}):short(e.d)}</time><div>${e.name}${e.note?`<small>${e.note}</small>`:""}</div><span class="${e.d<today?"":e.cls||""}">${e.time}</span></li>`;
+function strip(t,days,label){
+  const done=trades(t.d)&&t.m>=closeAt(t.d),[a,z]=[days[0],days[4]],md=d=>fmt(d,{month:"short",day:"numeric"});
+  return`<h3>${label} <span>${md(a)}–${a.slice(5,7)===z.slice(5,7)?+z.slice(8):md(z)}</span></h3><div class="strip">`+days.map(d=>{const s=HOLIDAYS[d]?["Closed","no"]:EARLY[d]?["1 PM","early"]:["Open","yes"];if(d===t.d&&done)s[0]="Done";return`<div${d===t.d?' class="now" aria-current="date"':""}><span>${fmt(d,{weekday:"short"})}</span><b>${+d.slice(8)}</b><i class="${s[1]}"></i><span class="${s[1]==="yes"?"":s[1]}">${s[0]}</span></div>`}).join("")+"</div>";
+}
 function lists(t){
-  const wk=weekOf(t.d),done=trades(t.d)&&t.m>=closeAt(t.d),all=[...marks(),...EVENTS].sort(byDay);
-  const inWk=[...all,...EARNINGS.map(e=>({...e,note:"Earnings"}))].filter(e=>e.d>=wk[0]&&e.d<=wk[4]).sort(byDay);
-  const er=EARNINGS.filter(e=>e.d>=t.d&&e.d>wk[4]).slice(0,5),anyEr=EARNINGS.some(e=>e.d>=t.d);
+  const wk=weekOf(t.d),wk2=wk.map(d=>add(d,7)),end=wk2[4],off=dow(t.d)%6===0,all=[...marks(),...EVENTS].filter(e=>e.d>=t.d).sort(byDay);
+  const near=[...all,...EARNINGS.filter(e=>e.d>=t.d).map(e=>({...e,note:"Earnings"}))].filter(e=>e.d<=end).sort(byDay);
+  const later=all.filter(e=>e.d>end).slice(0,Math.max(0,6-near.length));
+  const er=EARNINGS.filter(e=>e.d>end).slice(0,5),anyEr=EARNINGS.some(e=>e.d>=t.d);
   const lastYear=Math.max(+t.d.slice(0,4)+1,2028);
-  return{key:t.d+done,
-    weekTitle:dow(t.d)%6===0?"Next week in the market":"This week in the market",
-    strip:wk.map(d=>{const s=HOLIDAYS[d]?["Closed","no"]:EARLY[d]?["1 PM","early"]:["Open","yes"];if(d===t.d&&done)s[0]="Done";return`<div${d===t.d?' class="now" aria-current="date"':""}><span>${fmt(d,{weekday:"short"})}</span><b>${+d.slice(8)}</b><i class="${s[1]}"></i><span class="${s[1]==="yes"?"":s[1]}">${s[0]}</span></div>`}).join(""),
-    week:inWk.map(e=>row(e,t.d)).join("")||'<li class="mute">No big dates. A normal trading week.</li>',
+  return{key:t.d+(trades(t.d)&&t.m>=closeAt(t.d)),
+    weeks:strip(t,wk,off?"Next week":"This week")+strip(t,wk2,off?"The week after":"Next week"),
+    dates:[...near,...later].map(e=>row(e,t.d)).join(""),
     earn:er.map(e=>row(e,t.d)).join(""),
-    tba:anyEr?(er.length?TBA:"This week’s reports are listed above. "+TBA):"No big names have announced dates yet",
-    soon:all.filter(e=>e.d>wk[4]).slice(0,5).map(e=>row(e,t.d)).join(""),
+    tba:anyEr?(er.length?TBA:"The next reports are listed above. "+TBA):"No big names have announced dates yet",
     hols:marks().sort(byDay).filter(e=>e.d>=t.d&&e.d<=lastYear+"-12-31").map(e=>row({...e,long:1},t.d)).join("")};
 }

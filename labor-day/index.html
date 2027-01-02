@@ -42,11 +42,11 @@ h2{margin-top:28px}
 #ext{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 #ext{text-wrap:balance}
 #ext.on{color:var(--early);font-weight:600}
-#strip{margin:14px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;font-weight:500;color:var(--mute)}
-#strip b{display:block;font-size:20px;line-height:1.2;color:var(--ink)}
-#strip i{display:block;height:4px;border-radius:2px;margin:6px 0;background:currentColor}
-#strip .now,#strip .now span{color:var(--ink)}
-#strip .now span{font-weight:700}
+.strip{margin:4px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;font-weight:500;color:var(--mute)}
+.strip b{display:block;font-size:20px;line-height:1.2;color:var(--ink)}
+.strip i{display:block;height:4px;border-radius:2px;margin:6px 0;background:currentColor}
+.strip .now,.strip .now span{color:var(--ink)}
+.strip .now span{font-weight:700}
 .rows{list-style:none;margin:10px 0 0;padding:0}
 .rows li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .rows time{flex:none;width:94px;white-space:nowrap;font-weight:600;color:var(--mute)}
@@ -79,9 +79,11 @@ footer p{margin:0}
 #ans.long{font-size:64px;line-height:88px;white-space:nowrap}
 details .links{margin:0 0 10px}
 #ans.xl{font-size:52px;letter-spacing:-2px}
-#strip div{padding:6px 4px;border:2px solid transparent;border-radius:12px}
-#strip .now{border-color:var(--ink)}
-@media(max-width:350px){#strip{font-size:12px;gap:2px}}
+.strip div{padding:6px 4px;border:2px solid transparent;border-radius:12px}
+.strip .now{border-color:var(--ink)}
+@media(max-width:350px){.strip{font-size:12px;gap:2px}}
+#weeks h3{margin:14px 0 0;font-size:14px;font-weight:700}#weeks h3 span{margin-left:4px;font-weight:500;color:var(--mute)}
+#dates{margin-top:16px}
 </style>
 </head>
 <body>
