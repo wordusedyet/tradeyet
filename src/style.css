@@ -84,3 +84,4 @@ h1.gap{margin-top:20px}
 @media(max-width:374px){#ext{font-size:12.9px}}
 footer{padding-top:26px;gap:26px}#more{margin-bottom:-13px}footer p{text-wrap:balance}
 #share{width:100%;min-height:56px;border-radius:28px;padding:0 12px;font-size:17px}@media(max-width:350px){#share{font-size:15px}}
+@media(display-mode:standalone){html body{padding-top:calc(env(safe-area-inset-top) + 44px)}#app{display:none}}

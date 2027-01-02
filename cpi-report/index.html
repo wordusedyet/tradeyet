@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Next CPI Report: 2027 Inflation Release Dates | TradeYet</title>
 <meta name="description" content="The next CPI inflation report is Wednesday, January 13, 2027 at 8:30 AM ET, covering December 2026.">
 <meta name="theme-color" content="#14132a">
@@ -18,7 +18,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TradeYet">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -107,6 +109,7 @@ h1.gap{margin-top:20px}
 @media(max-width:374px){#ext{font-size:12.9px}}
 footer{padding-top:26px;gap:26px}#more{margin-bottom:-13px}footer p{text-wrap:balance}
 #share{width:100%;min-height:56px;border-radius:28px;padding:0 12px;font-size:17px}@media(max-width:350px){#share{font-size:15px}}
+@media(display-mode:standalone){html body{padding-top:calc(env(safe-area-inset-top) + 44px)}#app{display:none}}
 </style>
 </head>
 <body>
