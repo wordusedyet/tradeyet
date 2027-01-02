@@ -2,7 +2,7 @@ const $=i=>document.getElementById(i);
 let drawn="";
 function draw(){
   const real=new Date(),t=eastern(real),a=answer(t),x=extended(t);
-  $("when").textContent="Current time - "+fmt(t.d,{weekday:"long",month:"long",day:"numeric"});$("time").textContent=`${clock(t.m)} ET`;
+  $("when").textContent=fmt(t.d,{weekday:"long",month:"long",day:"numeric"});$("time").textContent=`Current time - ${clock(t.m)} ET`;
   if($("ans").textContent!==a.ans)$("ans").textContent=a.ans;
   $("ans").className=a.cls;$("why").className=a.whyCls||"";$("next").textContent=a.next;
   $("why").textContent=x&&x.on&&a.ans==="No"&&!trades(t.d)?"Regular trading is closed":a.why;

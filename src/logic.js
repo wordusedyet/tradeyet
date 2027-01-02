@@ -22,17 +22,18 @@ function answer({d,m}){
 }
 // Extended trading (Nasdaq, NYSE Arca): overnight 9 PM-4 AM before each trading day, pre-market 4-9:30 AM, after-hours to 8 PM (5 PM on early-close days)
 const PRE=240,NIGHT=1260,lateEnd=d=>EARLY[d]?1020:1200;
+const brisk=m=>clock(m).replace(":00","");
 function extended({d,m}){
   if(d>LAST)return null;
-  const t=trades(d),open=(name,end)=>({on:true,text:`${name} trading is open until ${clock(end)} ET`});
+  const t=trades(d),open=(name,end)=>({on:true,text:`${name} trading is open until ${brisk(end)} ET`});
   if(t&&m<PRE)return open("Overnight",PRE);
   if(t&&m<OPEN)return open("Pre-market",OPEN);
   if(t&&m<closeAt(d))return null;
   if(t&&m<lateEnd(d))return open("After-hours",lateEnd(d));
   let n=add(d,1);while(!trades(n))n=add(n,1);
   const eve=add(n,-1);
-  if(eve===d)return m>=NIGHT?open("Overnight",PRE):{on:false,text:`Overnight trading begins at ${clock(NIGHT)} ET`};
-  return{on:false,text:`Overnight trading begins ${eve===add(d,1)?"tomorrow":fmt(eve,{weekday:"long",month:"short",day:"numeric"})} at ${clock(NIGHT)} ET`};
+  if(eve===d)return m>=NIGHT?open("Overnight",PRE):{on:false,text:`Overnight trading begins at ${brisk(NIGHT)} ET`};
+  return{on:false,text:`Overnight trading begins ${eve===add(d,1)?"tomorrow":fmt(eve,{weekday:"short",month:"short",day:"numeric"})} at ${brisk(NIGHT)} ET`};
 }
 const marks=()=>[...Object.entries(HOLIDAYS).map(([d,name])=>({d,name,time:"Closed",cls:"no"})),...Object.entries(EARLY).map(([d,name])=>({d,name,time:"Closes 1 PM",cls:"early"}))];
 const byDay=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
