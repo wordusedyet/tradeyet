@@ -74,8 +74,8 @@ export default function guides({t,M,state,full}){
 <h2>What is different after hours?</h2><p class="lead">Fewer people are trading, so prices can jump around more and the gap between the buying and selling price is often wider. Many companies report earnings after the close, which is why prices often move then.</p>`});
   G.push({slug:"overnight-trading",link:"Overnight trading",title:"Is the Stock Market Open 24 Hours? Overnight Trading Hours | TradeYet",
     desc:"Not quite. US stocks can trade about 23 hours a day, five days a week. Overnight trading runs 9:00 PM to 4:00 AM ET, Sunday to Thursday nights.",
-    h1:"Is the stock market open 24 hours?",when:"",ans:"No",cls:"no",why:"Up to 23 hours a day on weekdays",next:"Overnight trading is 9:00 PM to 4:00 AM ET",
-    lead:"Since December 6, 2026, Nasdaq and NYSE Arca have run an overnight session. Added to pre-market, regular and after-hours trading, that makes 23 hours a day, five days a week.",
+    h1:"Is the stock market open 24 hours?",when:"",ans:"No",cls:"no",why:"Up to 23 hours a day on weekdays",next:"Pre-market 4:00 AM – 9:30 AM ET<br>Regular hours 9:30 AM – 4:00 PM ET<br>After-hours 4:00 PM – 8:00 PM ET",
+    lead:"Since December 6, 2026, Nasdaq and NYSE Arca have run an overnight session. Including pre-market, regular and after-hours trading, that makes 23 hours a day, five days a week.",
     more:`<h2>The trading day, Eastern Time</h2>${plain([["Overnight","9:00 PM – 4:00 AM","Sunday to Thursday nights"],["Pre-market","4:00 AM – 9:30 AM"],["Regular hours","9:30 AM – 4:00 PM"],["After-hours","4:00 PM – 8:00 PM"],["Pause","8:00 PM – 9:00 PM"]])}
 <h2>When is there no overnight trading?</h2><p class="lead">Friday and Saturday nights, and the night before a market holiday.</p>
 <h2>Can I trade overnight?</h2><p class="lead">Only if your broker offers it, and not every stock may be available. Fewer people trade overnight, so prices can be worse and jump around more.</p>`});
