@@ -25,8 +25,8 @@ const page=({path,title,desc,body,js})=>`<!DOCTYPE html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TradeYet">
@@ -137,6 +137,6 @@ paths.push("/privacy/");
 write("404.html",page({path:"/404.html",title:"Page not found | TradeYet",desc:"Page not found.",body:`<main>${LOGO}<h1>That page doesn’t exist.</h1><a class="btn" href="/">Is the market open right now?</a></main>`}).replace("<title>",'<meta name="robots" content="noindex">\n<title>'));
 write("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p=>`<url><loc>${SITE}${p}</loc><lastmod>${t.d}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-write("manifest.webmanifest",JSON.stringify({name:"TradeYet",short_name:"TradeYet",start_url:"/",scope:"/",display:"standalone",background_color:"#14132a",theme_color:"#14132a",icons:[{src:"/icon-192.png",sizes:"192x192",type:"image/png"},{src:"/icon-512.png",sizes:"512x512",type:"image/png"},{src:"/icon-maskable-512.png",sizes:"512x512",type:"image/png",purpose:"maskable"}]},null,1)+"\n");
+write("manifest.webmanifest",JSON.stringify({name:"TradeYet",short_name:"TradeYet",start_url:"/",scope:"/",display:"standalone",background_color:"#14132a",theme_color:"#14132a",icons:[{src:"/icon-192.png?v=2",sizes:"192x192",type:"image/png"},{src:"/icon-512.png?v=2",sizes:"512x512",type:"image/png"},{src:"/icon-maskable-512.png?v=2",sizes:"512x512",type:"image/png",purpose:"maskable"}]},null,1)+"\n");
 write(".nojekyll","");write("CNAME","tradeyet.com\n");
 console.log(paths.length,"pages for",t.d);
