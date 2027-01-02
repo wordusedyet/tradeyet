@@ -17,5 +17,4 @@ const EARNINGS=[
 {d:"2027-01-15",name:"Bank of America",time:"Before open"},
 {d:"2027-01-19",name:"Goldman Sachs",time:"Before open"},
 {d:"2027-01-21",name:"Netflix",time:"After close"}];
-const TBA="Not announced yet: Apple, Microsoft, Meta, Tesla";
 const LAST="2029-12-31";

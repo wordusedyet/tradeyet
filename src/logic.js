@@ -34,25 +34,24 @@ function extended({d,m}){
   if(eve===d)return m>=NIGHT?open("Overnight",PRE):{on:false,text:`Overnight trading begins at ${clock(NIGHT)} ET`};
   return{on:false,text:`Overnight trading begins ${eve===add(d,1)?"tomorrow":fmt(eve,{weekday:"long",month:"short",day:"numeric"})} at ${clock(NIGHT)} ET`};
 }
-function weekOf(d){const w=dow(d),mon=add(d,w===6?2:w===0?1:1-w);return[0,1,2,3,4].map(i=>add(mon,i))}
 const marks=()=>[...Object.entries(HOLIDAYS).map(([d,name])=>({d,name,time:"Closed",cls:"no"})),...Object.entries(EARLY).map(([d,name])=>({d,name,time:"Closes 1 PM",cls:"early"}))];
 const byDay=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
 
 const row=(e,today)=>`<li${e.d<today?' class="past"':""}><time datetime="${e.d}">${e.long?fmt(e.d,{month:"short",day:"numeric",year:"numeric"}):short(e.d)}</time><div>${e.name}${e.note?`<small>${e.note}</small>`:""}</div><span class="${e.d<today?"":e.cls||""}">${e.time}</span></li>`;
-function strip(t,days,label){
-  const done=trades(t.d)&&t.m>=closeAt(t.d),[a,z]=[days[0],days[4]],md=d=>fmt(d,{month:"short",day:"numeric"});
-  return`<h3>${label} <span>${md(a)}–${a.slice(5,7)===z.slice(5,7)?+z.slice(8):md(z)}</span></h3><div class="strip">`+days.map(d=>{const s=HOLIDAYS[d]?["Closed","no"]:EARLY[d]?["1 PM","early"]:["Open","yes"];if(d===t.d&&done)s[0]="Done";return`<div${d===t.d?' class="now" aria-current="date"':""}><span>${fmt(d,{weekday:"short"})}</span><b>${+d.slice(8)}</b><i class="${s[1]}"></i><span class="${s[1]==="yes"?"":s[1]}">${s[0]}</span></div>`}).join("")+"</div>";
+// The day list: two weekdays back, today, then the next ten weekdays
+function agenda(t){
+  const walk=(n,dir)=>{const o=[];let d=t.d;while(o.length<n){d=add(d,dir);if(dow(d)%6)o.push(d)}return o};
+  const days=[...walk(2,-1).reverse(),t.d,...walk(10,1)],off=dow(t.d)%6===0;
+  const html=days.map((d,i)=>{
+    const ev=[...(HOLIDAYS[d]?[{name:HOLIDAYS[d]}]:[]),...(EARLY[d]?[{name:EARLY[d]}]:[]),...EVENTS.filter(e=>e.d===d),...EARNINGS.filter(e=>e.d===d).map(e=>({name:e.name,time:"Earnings, "+e.time.toLowerCase()}))];
+    const wknd=dow(d)%6===0,s=HOLIDAYS[d]||wknd?["Closed","no"]:d===t.d&&t.m>=closeAt(d)?["Done","mute"]:EARLY[d]?["1 PM close","early"]:["Open","yes"];
+    return(i&&dow(d)===1&&!(off&&days[i-1]===t.d)?'<li class="wk">Weekend</li>':"")+`<li${d<t.d?' class="past"':d===t.d?' class="now" aria-current="date"':""}><time datetime="${d}"><b>${fmt(d,{weekday:"short"})}</b> ${fmt(d,{month:"short",day:"numeric"})}</time><div>${wknd?"<p>Weekend</p>":ev.map(e=>`<p>${e.name}${e.time?`<small>${e.time}</small>`:""}</p>`).join("")}</div><span class="${s[1]}">${s[0]}</span></li>`;
+  }).join("");
+  return{html,end:days[days.length-1]};
 }
 function lists(t){
-  const wk=weekOf(t.d),wk2=wk.map(d=>add(d,7)),end=wk2[4],off=dow(t.d)%6===0,all=[...marks(),...EVENTS].filter(e=>e.d>=t.d).sort(byDay);
-  const near=[...all,...EARNINGS.filter(e=>e.d>=t.d).map(e=>({...e,note:"Earnings"}))].filter(e=>e.d<=end).sort(byDay);
-  const later=all.filter(e=>e.d>end).slice(0,Math.max(0,6-near.length));
-  const er=EARNINGS.filter(e=>e.d>end).slice(0,5),anyEr=EARNINGS.some(e=>e.d>=t.d);
-  const lastYear=Math.max(+t.d.slice(0,4)+1,2028);
-  return{key:t.d+(trades(t.d)&&t.m>=closeAt(t.d)),
-    weeks:strip(t,wk,off?"Next week":"This week")+strip(t,wk2,off?"The week after":"Next week"),
-    dates:[...near,...later].map(e=>row(e,t.d)).join(""),
-    earn:er.map(e=>row(e,t.d)).join(""),
-    tba:anyEr?(er.length?TBA:"The next reports are listed above. "+TBA):"No big names have announced dates yet",
+  const a=agenda(t),lastYear=Math.max(+t.d.slice(0,4)+1,2028);
+  const later=[...marks(),...EVENTS,...EARNINGS.map(e=>({...e,note:"Earnings"}))].filter(e=>e.d>a.end).sort(byDay).slice(0,4);
+  return{key:t.d+(trades(t.d)&&t.m>=closeAt(t.d)),days:a.html,later:later.map(e=>row(e,t.d)).join(""),
     hols:marks().sort(byDay).filter(e=>e.d>=t.d&&e.d<=lastYear+"-12-31").map(e=>row({...e,long:1},t.d)).join("")};
 }

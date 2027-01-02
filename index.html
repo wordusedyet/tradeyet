@@ -42,11 +42,6 @@ h2{margin-top:28px}
 #ext{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 #ext{text-wrap:balance}
 #ext.on{color:var(--early);font-weight:600}
-.strip{margin:4px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;font-weight:500;color:var(--mute)}
-.strip b{display:block;font-size:20px;line-height:1.2;color:var(--ink)}
-.strip i{display:block;height:4px;border-radius:2px;margin:6px 0;background:currentColor}
-.strip .now,.strip .now span{color:var(--ink)}
-.strip .now span{font-weight:700}
 .rows{list-style:none;margin:10px 0 0;padding:0}
 .rows li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .rows time{flex:none;width:94px;white-space:nowrap;font-weight:600;color:var(--mute)}
@@ -54,7 +49,6 @@ h2{margin-top:28px}
 .rows small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .rows span{flex:none;font-weight:600}
 .rows .past div,.rows .past span{color:var(--mute);font-weight:500}
-.note{margin:0;padding:12px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 #more{margin-top:20px;border-bottom:1px solid var(--line)}
 details{border-top:1px solid var(--line)}
 summary{min-height:48px;display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;color:var(--yes)}
@@ -79,15 +73,19 @@ footer p{margin:0}
 #ans.long{font-size:64px;line-height:88px;white-space:nowrap}
 details .links{margin:0 0 10px}
 #ans.xl{font-size:52px;letter-spacing:-2px}
-.strip div{padding:6px 4px;border:2px solid transparent;border-radius:12px}
-.strip .now{border-color:var(--ink)}
-@media(max-width:350px){.strip{font-size:12px;gap:2px}}
-#weeks h3{margin:14px 0 0;font-size:14px;font-weight:700}#weeks h3 span{margin-left:4px;font-weight:500;color:var(--mute)}
-#dates{margin-top:16px}
 #when.today{font-size:23px;line-height:1.25;font-weight:700}
 #time{font-size:14px;color:var(--mute)}
 #next:empty{display:none}
 #ext b{font-weight:600}
+#days{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+#days li{display:flex;align-items:baseline;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px}
+#days time{flex:none;width:92px;white-space:nowrap;color:var(--mute)}#days time b{color:var(--ink)}
+#days div{flex:1}#days p{margin:0;font-weight:700}#days p+p{margin-top:6px}
+#days small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+#days li>span{flex:none;font-size:14px;font-weight:600}
+#days .past{opacity:.55}
+#days .now{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:var(--box)}
+#days .wk{border:0;padding:4px 0;font-size:13px;color:var(--mute);align-items:center}#days .wk::after{content:"";flex:1;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -104,13 +102,11 @@ details .links{margin:0 0 10px}
 <div id="ext"></div>
 </section>
 
-<h2>Market calendar</h2>
-<div id="weeks"><h3>This week <span>Dec 28–Jan 1</span></h3><div class="strip"><div><span>Mon</span><b>28</b><i class="yes"></i><span class="">Open</span></div><div><span>Tue</span><b>29</b><i class="yes"></i><span class="">Open</span></div><div><span>Wed</span><b>30</b><i class="yes"></i><span class="">Open</span></div><div><span>Thu</span><b>31</b><i class="yes"></i><span class="">Open</span></div><div class="now" aria-current="date"><span>Fri</span><b>1</b><i class="no"></i><span class="no">Closed</span></div></div><h3>Next week <span>Jan 4–8</span></h3><div class="strip"><div><span>Mon</span><b>4</b><i class="yes"></i><span class="">Open</span></div><div><span>Tue</span><b>5</b><i class="yes"></i><span class="">Open</span></div><div><span>Wed</span><b>6</b><i class="yes"></i><span class="">Open</span></div><div><span>Thu</span><b>7</b><i class="yes"></i><span class="">Open</span></div><div><span>Fri</span><b>8</b><i class="yes"></i><span class="">Open</span></div></div></div>
-<ul class="rows" id="dates"><li><time datetime="2027-01-01">Fri, Jan 1</time><div>New Year’s Day</div><span class="no">Closed</span></li><li><time datetime="2027-01-08">Fri, Jan 8</time><div>Jobs report</div><span class="">8:30 AM</span></li><li><time datetime="2027-01-13">Wed, Jan 13</time><div>Inflation (CPI)</div><span class="">8:30 AM</span></li><li><time datetime="2027-01-18">Mon, Jan 18</time><div>MLK Day</div><span class="no">Closed</span></li><li><time datetime="2027-01-27">Wed, Jan 27</time><div>Fed rate decision</div><span class="">2:00 PM</span></li><li><time datetime="2027-02-05">Fri, Feb 5</time><div>Jobs report</div><span class="">8:30 AM</span></li></ul>
+<h2>What’s on tap</h2>
+<ul id="days"><li class="past"><time datetime="2026-12-30"><b>Wed</b> Dec 30</time><div><p>Fed meeting minutes<small>2:00 PM</small></p></div><span class="yes">Open</span></li><li class="past"><time datetime="2026-12-31"><b>Thu</b> Dec 31</time><div></div><span class="yes">Open</span></li><li class="now" aria-current="date"><time datetime="2027-01-01"><b>Fri</b> Jan 1</time><div><p>New Year’s Day</p></div><span class="no">Closed</span></li><li class="wk">Weekend</li><li><time datetime="2027-01-04"><b>Mon</b> Jan 4</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-05"><b>Tue</b> Jan 5</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-06"><b>Wed</b> Jan 6</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-07"><b>Thu</b> Jan 7</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-08"><b>Fri</b> Jan 8</time><div><p>Jobs report<small>8:30 AM</small></p></div><span class="yes">Open</span></li><li class="wk">Weekend</li><li><time datetime="2027-01-11"><b>Mon</b> Jan 11</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-12"><b>Tue</b> Jan 12</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-13"><b>Wed</b> Jan 13</time><div><p>Inflation (CPI)<small>8:30 AM</small></p></div><span class="yes">Open</span></li><li><time datetime="2027-01-14"><b>Thu</b> Jan 14</time><div><p>JPMorgan, Citi, Wells Fargo<small>Earnings, before open</small></p></div><span class="yes">Open</span></li><li><time datetime="2027-01-15"><b>Fri</b> Jan 15</time><div><p>Bank of America<small>Earnings, before open</small></p></div><span class="yes">Open</span></li></ul>
 
-<h2>Notable earnings</h2>
-<ul class="rows" id="earn"><li><time datetime="2027-01-14">Thu, Jan 14</time><div>JPMorgan, Citi, Wells Fargo</div><span class="">Before open</span></li><li><time datetime="2027-01-15">Fri, Jan 15</time><div>Bank of America</div><span class="">Before open</span></li><li><time datetime="2027-01-19">Tue, Jan 19</time><div>Goldman Sachs</div><span class="">Before open</span></li><li><time datetime="2027-01-21">Thu, Jan 21</time><div>Netflix</div><span class="">After close</span></li></ul>
-<p class="note" id="tba">Not announced yet: Apple, Microsoft, Meta, Tesla</p>
+<h2>Further out</h2>
+<ul class="rows" id="later"><li><time datetime="2027-01-18">Mon, Jan 18</time><div>MLK Day</div><span class="no">Closed</span></li><li><time datetime="2027-01-19">Tue, Jan 19</time><div>Goldman Sachs<small>Earnings</small></div><span class="">Before open</span></li><li><time datetime="2027-01-21">Thu, Jan 21</time><div>Netflix<small>Earnings</small></div><span class="">After close</span></li><li><time datetime="2027-01-27">Wed, Jan 27</time><div>Fed rate decision</div><span class="">2:00 PM</span></li></ul>
 
 <div id="more">
 <details><summary><u>All market holidays</u></summary><ul class="rows" id="hols"><li><time datetime="2027-01-01">Jan 1, 2027</time><div>New Year’s Day</div><span class="no">Closed</span></li><li><time datetime="2027-01-18">Jan 18, 2027</time><div>MLK Day</div><span class="no">Closed</span></li><li><time datetime="2027-02-15">Feb 15, 2027</time><div>Presidents’ Day</div><span class="no">Closed</span></li><li><time datetime="2027-03-26">Mar 26, 2027</time><div>Good Friday</div><span class="no">Closed</span></li><li><time datetime="2027-05-31">May 31, 2027</time><div>Memorial Day</div><span class="no">Closed</span></li><li><time datetime="2027-06-18">Jun 18, 2027</time><div>Juneteenth (observed)</div><span class="no">Closed</span></li><li><time datetime="2027-07-05">Jul 5, 2027</time><div>Independence Day (observed)</div><span class="no">Closed</span></li><li><time datetime="2027-09-06">Sep 6, 2027</time><div>Labor Day</div><span class="no">Closed</span></li><li><time datetime="2027-11-25">Nov 25, 2027</time><div>Thanksgiving</div><span class="no">Closed</span></li><li><time datetime="2027-11-26">Nov 26, 2027</time><div>Day after Thanksgiving</div><span class="early">Closes 1 PM</span></li><li><time datetime="2027-12-24">Dec 24, 2027</time><div>Christmas (observed)</div><span class="no">Closed</span></li><li><time datetime="2028-01-17">Jan 17, 2028</time><div>MLK Day</div><span class="no">Closed</span></li><li><time datetime="2028-02-21">Feb 21, 2028</time><div>Presidents’ Day</div><span class="no">Closed</span></li><li><time datetime="2028-04-14">Apr 14, 2028</time><div>Good Friday</div><span class="no">Closed</span></li><li><time datetime="2028-05-29">May 29, 2028</time><div>Memorial Day</div><span class="no">Closed</span></li><li><time datetime="2028-06-19">Jun 19, 2028</time><div>Juneteenth</div><span class="no">Closed</span></li><li><time datetime="2028-07-03">Jul 3, 2028</time><div>Day before July 4</div><span class="early">Closes 1 PM</span></li><li><time datetime="2028-07-04">Jul 4, 2028</time><div>Independence Day</div><span class="no">Closed</span></li><li><time datetime="2028-09-04">Sep 4, 2028</time><div>Labor Day</div><span class="no">Closed</span></li><li><time datetime="2028-11-23">Nov 23, 2028</time><div>Thanksgiving</div><span class="no">Closed</span></li><li><time datetime="2028-11-24">Nov 24, 2028</time><div>Day after Thanksgiving</div><span class="early">Closes 1 PM</span></li><li><time datetime="2028-12-25">Dec 25, 2028</time><div>Christmas</div><span class="no">Closed</span></li></ul></details>
@@ -157,7 +153,6 @@ const EARNINGS=[
 {d:"2027-01-15",name:"Bank of America",time:"Before open"},
 {d:"2027-01-19",name:"Goldman Sachs",time:"Before open"},
 {d:"2027-01-21",name:"Netflix",time:"After close"}];
-const TBA="Not announced yet: Apple, Microsoft, Meta, Tesla";
 const LAST="2029-12-31";
 const OPEN=570,FULL=960,HALF=780;
 const utc=d=>new Date(d+"T12:00:00Z");
@@ -195,26 +190,25 @@ function extended({d,m}){
   if(eve===d)return m>=NIGHT?open("Overnight",PRE):{on:false,text:`Overnight trading begins at ${clock(NIGHT)} ET`};
   return{on:false,text:`Overnight trading begins ${eve===add(d,1)?"tomorrow":fmt(eve,{weekday:"long",month:"short",day:"numeric"})} at ${clock(NIGHT)} ET`};
 }
-function weekOf(d){const w=dow(d),mon=add(d,w===6?2:w===0?1:1-w);return[0,1,2,3,4].map(i=>add(mon,i))}
 const marks=()=>[...Object.entries(HOLIDAYS).map(([d,name])=>({d,name,time:"Closed",cls:"no"})),...Object.entries(EARLY).map(([d,name])=>({d,name,time:"Closes 1 PM",cls:"early"}))];
 const byDay=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
 
 const row=(e,today)=>`<li${e.d<today?' class="past"':""}><time datetime="${e.d}">${e.long?fmt(e.d,{month:"short",day:"numeric",year:"numeric"}):short(e.d)}</time><div>${e.name}${e.note?`<small>${e.note}</small>`:""}</div><span class="${e.d<today?"":e.cls||""}">${e.time}</span></li>`;
-function strip(t,days,label){
-  const done=trades(t.d)&&t.m>=closeAt(t.d),[a,z]=[days[0],days[4]],md=d=>fmt(d,{month:"short",day:"numeric"});
-  return`<h3>${label} <span>${md(a)}–${a.slice(5,7)===z.slice(5,7)?+z.slice(8):md(z)}</span></h3><div class="strip">`+days.map(d=>{const s=HOLIDAYS[d]?["Closed","no"]:EARLY[d]?["1 PM","early"]:["Open","yes"];if(d===t.d&&done)s[0]="Done";return`<div${d===t.d?' class="now" aria-current="date"':""}><span>${fmt(d,{weekday:"short"})}</span><b>${+d.slice(8)}</b><i class="${s[1]}"></i><span class="${s[1]==="yes"?"":s[1]}">${s[0]}</span></div>`}).join("")+"</div>";
+// The day list: two weekdays back, today, then the next ten weekdays
+function agenda(t){
+  const walk=(n,dir)=>{const o=[];let d=t.d;while(o.length<n){d=add(d,dir);if(dow(d)%6)o.push(d)}return o};
+  const days=[...walk(2,-1).reverse(),t.d,...walk(10,1)],off=dow(t.d)%6===0;
+  const html=days.map((d,i)=>{
+    const ev=[...(HOLIDAYS[d]?[{name:HOLIDAYS[d]}]:[]),...(EARLY[d]?[{name:EARLY[d]}]:[]),...EVENTS.filter(e=>e.d===d),...EARNINGS.filter(e=>e.d===d).map(e=>({name:e.name,time:"Earnings, "+e.time.toLowerCase()}))];
+    const wknd=dow(d)%6===0,s=HOLIDAYS[d]||wknd?["Closed","no"]:d===t.d&&t.m>=closeAt(d)?["Done","mute"]:EARLY[d]?["1 PM close","early"]:["Open","yes"];
+    return(i&&dow(d)===1&&!(off&&days[i-1]===t.d)?'<li class="wk">Weekend</li>':"")+`<li${d<t.d?' class="past"':d===t.d?' class="now" aria-current="date"':""}><time datetime="${d}"><b>${fmt(d,{weekday:"short"})}</b> ${fmt(d,{month:"short",day:"numeric"})}</time><div>${wknd?"<p>Weekend</p>":ev.map(e=>`<p>${e.name}${e.time?`<small>${e.time}</small>`:""}</p>`).join("")}</div><span class="${s[1]}">${s[0]}</span></li>`;
+  }).join("");
+  return{html,end:days[days.length-1]};
 }
 function lists(t){
-  const wk=weekOf(t.d),wk2=wk.map(d=>add(d,7)),end=wk2[4],off=dow(t.d)%6===0,all=[...marks(),...EVENTS].filter(e=>e.d>=t.d).sort(byDay);
-  const near=[...all,...EARNINGS.filter(e=>e.d>=t.d).map(e=>({...e,note:"Earnings"}))].filter(e=>e.d<=end).sort(byDay);
-  const later=all.filter(e=>e.d>end).slice(0,Math.max(0,6-near.length));
-  const er=EARNINGS.filter(e=>e.d>end).slice(0,5),anyEr=EARNINGS.some(e=>e.d>=t.d);
-  const lastYear=Math.max(+t.d.slice(0,4)+1,2028);
-  return{key:t.d+(trades(t.d)&&t.m>=closeAt(t.d)),
-    weeks:strip(t,wk,off?"Next week":"This week")+strip(t,wk2,off?"The week after":"Next week"),
-    dates:[...near,...later].map(e=>row(e,t.d)).join(""),
-    earn:er.map(e=>row(e,t.d)).join(""),
-    tba:anyEr?(er.length?TBA:"The next reports are listed above. "+TBA):"No big names have announced dates yet",
+  const a=agenda(t),lastYear=Math.max(+t.d.slice(0,4)+1,2028);
+  const later=[...marks(),...EVENTS,...EARNINGS.map(e=>({...e,note:"Earnings"}))].filter(e=>e.d>a.end).sort(byDay).slice(0,4);
+  return{key:t.d+(trades(t.d)&&t.m>=closeAt(t.d)),days:a.html,later:later.map(e=>row(e,t.d)).join(""),
     hols:marks().sort(byDay).filter(e=>e.d>=t.d&&e.d<=lastYear+"-12-31").map(e=>row({...e,long:1},t.d)).join("")};
 }
 const $=i=>document.getElementById(i);
@@ -229,8 +223,8 @@ function draw(){
   const here=real.getHours()*60+real.getMinutes(),off=((here-t.m)%1440+2160)%1440-720;
   $("local").textContent=off&&a.at!=null?`${a.verb} at ${clock((a.at+off+1440)%1440)} your time`:"";
   const l=lists(t);if(drawn===l.key)return;drawn=l.key;
-  for(const k of["weeks","dates","earn","hols"])$(k).innerHTML=l[k];
-  $("tba").textContent=l.tba;
+  for(const k of["days","later","hols"])$(k).innerHTML=l[k];
+  
 }
 draw();setInterval(draw,10000);
 document.addEventListener("visibilitychange",()=>document.hidden||draw());

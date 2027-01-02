@@ -18,11 +18,6 @@ h2{margin-top:28px}
 #ext{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 #ext{text-wrap:balance}
 #ext.on{color:var(--early);font-weight:600}
-.strip{margin:4px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;font-weight:500;color:var(--mute)}
-.strip b{display:block;font-size:20px;line-height:1.2;color:var(--ink)}
-.strip i{display:block;height:4px;border-radius:2px;margin:6px 0;background:currentColor}
-.strip .now,.strip .now span{color:var(--ink)}
-.strip .now span{font-weight:700}
 .rows{list-style:none;margin:10px 0 0;padding:0}
 .rows li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .rows time{flex:none;width:94px;white-space:nowrap;font-weight:600;color:var(--mute)}
@@ -30,7 +25,6 @@ h2{margin-top:28px}
 .rows small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .rows span{flex:none;font-weight:600}
 .rows .past div,.rows .past span{color:var(--mute);font-weight:500}
-.note{margin:0;padding:12px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 #more{margin-top:20px;border-bottom:1px solid var(--line)}
 details{border-top:1px solid var(--line)}
 summary{min-height:48px;display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;color:var(--yes)}
@@ -55,12 +49,16 @@ footer p{margin:0}
 #ans.long{font-size:64px;line-height:88px;white-space:nowrap}
 details .links{margin:0 0 10px}
 #ans.xl{font-size:52px;letter-spacing:-2px}
-.strip div{padding:6px 4px;border:2px solid transparent;border-radius:12px}
-.strip .now{border-color:var(--ink)}
-@media(max-width:350px){.strip{font-size:12px;gap:2px}}
-#weeks h3{margin:14px 0 0;font-size:14px;font-weight:700}#weeks h3 span{margin-left:4px;font-weight:500;color:var(--mute)}
-#dates{margin-top:16px}
 #when.today{font-size:23px;line-height:1.25;font-weight:700}
 #time{font-size:14px;color:var(--mute)}
 #next:empty{display:none}
 #ext b{font-weight:600}
+#days{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+#days li{display:flex;align-items:baseline;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px}
+#days time{flex:none;width:92px;white-space:nowrap;color:var(--mute)}#days time b{color:var(--ink)}
+#days div{flex:1}#days p{margin:0;font-weight:700}#days p+p{margin-top:6px}
+#days small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+#days li>span{flex:none;font-size:14px;font-weight:600}
+#days .past{opacity:.55}
+#days .now{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:var(--box)}
+#days .wk{border:0;padding:4px 0;font-size:13px;color:var(--mute);align-items:center}#days .wk::after{content:"";flex:1;border-top:1px solid var(--line)}
