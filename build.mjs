@@ -68,9 +68,12 @@ const PAGES=[
 ["christmas","Christmas",named("Christmas"),"When December 25 falls on a weekend, the market closes on the nearest weekday."],
 ["new-years-eve","New Year’s Eve",fixed("12-31"),"New Year’s Eve is not a stock market holiday."]];
 const state=d=>HOLIDAYS[d]?["No","no","Closed"]:dow(d)%6===0?["No","no","Weekend"]:EARLY[d]?["Yes","early","Closes 1 PM"]:["Yes","open","Open"];
-const LINKS='<ul class="links">'+PAGES.map(([s,n])=>`<li><a href="/${s}/">${n.replace(/^the /,"")}</a></li>`).join("")+"</ul>";
+const plain=(list,here)=>'<ul class="plain">'+list.filter(([slug])=>slug!==here).map(([slug,name])=>`<li><a href="/${slug}/">${name.replace(/^the /,"")}</a></li>`).join("")+"</ul>";
+const MORE=here=>`<div id="more">
+<details><summary><u>${PAGES.some(p=>p[0]===here)?"Other holidays":"Holidays"}</u></summary>${plain(PAGES,here)}</details>
+<details><summary><u>Hours and key dates</u></summary>${plain(G.map(g=>[g.slug,g.link]),here)}</details>
+</div>`;
 const G=guides({t,M,state,full});
-const GUIDES='<ul class="links">'+G.map(g=>`<li><a href="/${g.slug}/">${g.link}</a></li>`).join("")+"</ul>";
 const paths=["/"];
 for(const [slug,name,ds,note] of PAGES){
   const up=ds.filter(d=>d>=t.d),d=up[0];if(!d)continue;
@@ -95,10 +98,7 @@ ${LOGO}
 <a class="btn" href="/">Is the market open right now?</a>
 <h2>${name.replace(/^the /,"")} by year</h2>
 <ul class="rows">${rows}</ul>
-<h2>Other days</h2>
-${LINKS}
-<h2>Hours and key dates</h2>
-${GUIDES}
+${MORE(slug)}
 </main>`}));
   paths.push(`/${slug}/`);
 }
@@ -115,15 +115,12 @@ ${LOGO}
 ${g.lead?`<p class="lead">${g.lead}</p>
 `:""}<a class="btn" href="/">Is the market open right now?</a>
 ${g.more}
-<h2>Hours and key dates</h2>
-${GUIDES}
-<h2>Is it open on…?</h2>
-${LINKS}
+${MORE(g.slug)}
 </main>`}));
   paths.push(`/${g.slug}/`);
 }
 const l=M.lists({d:t.d,m:0});
-const KEYLINKS='<ul class="plain">'+G.filter(g=>!["market-holidays","early-close"].includes(g.slug)).map(g=>`<li><a href="/${g.slug}/">${g.link}</a></li>`).join("")+"</ul>";
+const KEYLINKS=plain(G.filter(g=>!["market-holidays","early-close"].includes(g.slug)).map(g=>[g.slug,g.link]));
 const fill={...l,LOGO,KEYLINKS};
 write("index.html",page({path:"/",title:"Is the Stock Market Open? Live Yes or No | TradeYet",desc:"Is the US stock market open right now? Yes or no, plus overnight and after-hours status, market holidays, early closes and this week’s key dates.",body:src("home.html").replace(/\{\{(\w+)\}\}/g,(_,k)=>{if(!(k in fill))throw Error(k);return fill[k]}),js:dates+logic+src("page.js")}));
 write("404.html",page({path:"/404.html",title:"Page not found | TradeYet",desc:"Page not found.",body:`<main>${LOGO}<h1>That page doesn’t exist.</h1><a class="btn" href="/">Is the market open right now?</a></main>`}).replace("<title>",'<meta name="robots" content="noindex">\n<title>'));
