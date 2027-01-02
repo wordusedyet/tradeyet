@@ -102,6 +102,7 @@ h1.gap{margin-top:20px}
 #box #ans.times{margin:10px 0 4px;font-size:30px;line-height:1.3;letter-spacing:-.5px}#why:empty{display:none}
 @media(max-width:350px){#box #ans.times{font-size:25px}}
 #when:empty{display:none}
+#ext div{margin-top:4px;font-weight:400;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -209,6 +210,12 @@ const PAGE={"New Yearâ€™s Day":"new-years-day","MLK Day":"mlk-day","Presidentsâ€
 const linked=(name,label)=>`<a href="/${PAGE[name.replace(" (observed)","")]||"early-close"}/">${label||name}</a>`;
 const brief=names=>{const n=names.split(", ");return n.length>4?n.slice(0,3).join(", ")+` +${n.length-3} more`:names};
 const SHORT={"Inflation (CPI)":"CPI inflation","Fed rate decision":"Fed decision"};
+// When regular hours come back, unless the market is open now or opens later today
+function resume({d,m}){
+  if(d>LAST||trades(d)&&m<closeAt(d))return"";
+  let n=add(d,1);while(!trades(n))n=add(n,1);
+  return`Regular hours resume ${n===add(d,1)?"tomorrow":fmt(n,{weekday:"long",month:"short",day:"numeric"})}`;
+}
 // The day list: today, then the next ten weekdays
 function agenda(t){
   const days=[t.d],off=dow(t.d)%6===0;
@@ -232,7 +239,7 @@ function draw(){
   if($("ans").textContent!==a.ans)$("ans").textContent=a.ans;
   $("ans").className=a.cls;$("why").className=a.whyCls||"";$("next").textContent=a.next;
   $("why").textContent=x&&x.on&&a.ans==="No"&&!trades(t.d)?"Regular trading is closed":a.why;
-  $("ext").innerHTML=x?(x.on?"":"<b>Next session:</b> ")+x.text:"";$("ext").className=x&&x.on?"on":"";
+  $("ext").innerHTML=x?(x.on?"":"<b>Next session:</b> ")+x.text+(resume(t)?`<div>${resume(t)}</div>`:""):"";$("ext").className=x&&x.on?"on":"";
   const here=real.getHours()*60+real.getMinutes(),off=((here-t.m)%1440+2160)%1440-720;
   $("local").textContent=off&&a.at!=null?`${a.verb} at ${clock((a.at+off+1440)%1440)} your time`:"";
   const l=lists(t);if(drawn===l.key)return;drawn=l.key;

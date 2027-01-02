@@ -42,6 +42,12 @@ const PAGE={"New Yearâ€™s Day":"new-years-day","MLK Day":"mlk-day","Presidentsâ€
 const linked=(name,label)=>`<a href="/${PAGE[name.replace(" (observed)","")]||"early-close"}/">${label||name}</a>`;
 const brief=names=>{const n=names.split(", ");return n.length>4?n.slice(0,3).join(", ")+` +${n.length-3} more`:names};
 const SHORT={"Inflation (CPI)":"CPI inflation","Fed rate decision":"Fed decision"};
+// When regular hours come back, unless the market is open now or opens later today
+function resume({d,m}){
+  if(d>LAST||trades(d)&&m<closeAt(d))return"";
+  let n=add(d,1);while(!trades(n))n=add(n,1);
+  return`Regular hours resume ${n===add(d,1)?"tomorrow":fmt(n,{weekday:"long",month:"short",day:"numeric"})}`;
+}
 // The day list: today, then the next ten weekdays
 function agenda(t){
   const days=[t.d],off=dow(t.d)%6===0;
