@@ -123,7 +123,7 @@ ${LINKS}
   paths.push(`/${g.slug}/`);
 }
 const l=M.lists({d:t.d,m:0});
-const KEYLINKS='<ul class="rows">'+G.filter(g=>!["market-holidays","early-close"].includes(g.slug)).map(g=>`<li><div><a href="/${g.slug}/">${g.link}</a></div></li>`).join("")+"</ul>";
+const KEYLINKS='<ul class="plain">'+G.filter(g=>!["market-holidays","early-close"].includes(g.slug)).map(g=>`<li><a href="/${g.slug}/">${g.link}</a></li>`).join("")+"</ul>";
 const fill={...l,LOGO,KEYLINKS};
 write("index.html",page({path:"/",title:"Is the Stock Market Open? Live Yes or No | TradeYet",desc:"Is the US stock market open right now? Yes or no, plus overnight and after-hours status, market holidays, early closes and this week’s key dates.",body:src("home.html").replace(/\{\{(\w+)\}\}/g,(_,k)=>{if(!(k in fill))throw Error(k);return fill[k]}),js:dates+logic+src("page.js")}));
 write("404.html",page({path:"/404.html",title:"Page not found | TradeYet",desc:"Page not found.",body:`<main>${LOGO}<h1>That page doesn’t exist.</h1><a class="btn" href="/">Is the market open right now?</a></main>`}).replace("<title>",'<meta name="robots" content="noindex">\n<title>'));
