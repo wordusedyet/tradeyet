@@ -10,7 +10,7 @@ function draw(){
   const here=real.getHours()*60+real.getMinutes(),off=((here-t.m)%1440+2160)%1440-720;
   $("local").textContent=off&&a.at!=null?`${a.verb} at ${clock((a.at+off+1440)%1440)} your time`:"";
   const l=lists(t);if(drawn===l.key)return;drawn=l.key;
-  for(const k of["days","later","hols"])$(k).innerHTML=l[k];
+  for(const k of["days","hols"])$(k).innerHTML=l[k];
   
 }
 draw();setInterval(draw,10000);

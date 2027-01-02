@@ -38,20 +38,18 @@ const marks=()=>[...Object.entries(HOLIDAYS).map(([d,name])=>({d,name,time:"Clos
 const byDay=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
 
 const row=(e,today)=>`<li${e.d<today?' class="past"':""}><time datetime="${e.d}">${e.long?fmt(e.d,{month:"short",day:"numeric",year:"numeric"}):short(e.d)}</time><div>${e.name}${e.note?`<small>${e.note}</small>`:""}</div><span class="${e.d<today?"":e.cls||""}">${e.time}</span></li>`;
-// The day list: two weekdays back, today, then the next ten weekdays
+// The day list: today, then the next ten weekdays
 function agenda(t){
-  const walk=(n,dir)=>{const o=[];let d=t.d;while(o.length<n){d=add(d,dir);if(dow(d)%6)o.push(d)}return o};
-  const days=[...walk(2,-1).reverse(),t.d,...walk(10,1)],off=dow(t.d)%6===0;
-  const html=days.map((d,i)=>{
+  const days=[t.d],off=dow(t.d)%6===0;
+  for(let d=add(t.d,1);days.length<11;d=add(d,1))if(dow(d)%6)days.push(d);
+  return days.map((d,i)=>{
     const ev=[...(HOLIDAYS[d]?[{name:HOLIDAYS[d]}]:[]),...(EARLY[d]?[{name:EARLY[d]}]:[]),...EVENTS.filter(e=>e.d===d),...EARNINGS.filter(e=>e.d===d).map(e=>({name:e.name,time:"Earnings, "+e.time.toLowerCase()}))];
     const wknd=dow(d)%6===0,s=HOLIDAYS[d]||wknd?["Closed","no"]:d===t.d&&t.m>=closeAt(d)?["Done","mute"]:EARLY[d]?["1 PM close","early"]:["Open","yes"];
-    return(i&&dow(d)===1&&!(off&&days[i-1]===t.d)?'<li class="wk">Weekend</li>':"")+`<li${d<t.d?' class="past"':d===t.d?' class="now" aria-current="date"':""}><time datetime="${d}"><b>${fmt(d,{weekday:"short"})}</b> ${fmt(d,{month:"short",day:"numeric"})}</time><div>${wknd?"<p>Weekend</p>":ev.map(e=>`<p>${e.name}${e.time?`<small>${e.time}</small>`:""}</p>`).join("")}</div><span class="${s[1]}">${s[0]}</span></li>`;
+    return(i&&dow(d)===1&&!(off&&days[i-1]===t.d)?'<li class="wk">Weekend</li>':"")+`<li${d===t.d?' class="now" aria-current="date"':""}><time datetime="${d}"><b>${fmt(d,{weekday:"short"})}</b> ${fmt(d,{month:"short",day:"numeric"})}</time><div>${wknd?"<p>Weekend</p>":ev.map(e=>`<p>${e.name}${e.time?`<small>${e.time}</small>`:""}</p>`).join("")}</div><span class="${s[1]}">${s[0]}</span></li>`;
   }).join("");
-  return{html,end:days[days.length-1]};
 }
 function lists(t){
-  const a=agenda(t),lastYear=Math.max(+t.d.slice(0,4)+1,2028);
-  const later=[...marks(),...EVENTS,...EARNINGS.map(e=>({...e,note:"Earnings"}))].filter(e=>e.d>a.end).sort(byDay).slice(0,4);
-  return{key:t.d+(trades(t.d)&&t.m>=closeAt(t.d)),days:a.html,later:later.map(e=>row(e,t.d)).join(""),
+  const lastYear=Math.max(+t.d.slice(0,4)+1,2028);
+  return{key:t.d+(trades(t.d)&&t.m>=closeAt(t.d)),days:agenda(t),
     hols:marks().sort(byDay).filter(e=>e.d>=t.d&&e.d<=lastYear+"-12-31").map(e=>row({...e,long:1},t.d)).join("")};
 }

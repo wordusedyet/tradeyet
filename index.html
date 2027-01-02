@@ -83,7 +83,6 @@ details .links{margin:0 0 10px}
 #days div{flex:1}#days p{margin:0;font-weight:700}#days p+p{margin-top:6px}
 #days small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 #days li>span{flex:none;font-size:14px;font-weight:600}
-#days .past{opacity:.55}
 #days .now{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:var(--box)}
 #days .wk{border:0;padding:4px 0;font-size:13px;color:var(--mute);align-items:center}#days .wk::before,#days .wk::after{content:"";flex:1;border-top:1px solid var(--line)}
 </style>
@@ -103,10 +102,7 @@ details .links{margin:0 0 10px}
 </section>
 
 <h2>What’s on tap</h2>
-<ul id="days"><li class="past"><time datetime="2026-12-30"><b>Wed</b> Dec 30</time><div><p>Fed meeting minutes<small>2:00 PM</small></p></div><span class="yes">Open</span></li><li class="past"><time datetime="2026-12-31"><b>Thu</b> Dec 31</time><div></div><span class="yes">Open</span></li><li class="now" aria-current="date"><time datetime="2027-01-01"><b>Fri</b> Jan 1</time><div><p>New Year’s Day</p></div><span class="no">Closed</span></li><li class="wk">Weekend</li><li><time datetime="2027-01-04"><b>Mon</b> Jan 4</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-05"><b>Tue</b> Jan 5</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-06"><b>Wed</b> Jan 6</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-07"><b>Thu</b> Jan 7</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-08"><b>Fri</b> Jan 8</time><div><p>Jobs report<small>8:30 AM</small></p></div><span class="yes">Open</span></li><li class="wk">Weekend</li><li><time datetime="2027-01-11"><b>Mon</b> Jan 11</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-12"><b>Tue</b> Jan 12</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-13"><b>Wed</b> Jan 13</time><div><p>Inflation (CPI)<small>8:30 AM</small></p></div><span class="yes">Open</span></li><li><time datetime="2027-01-14"><b>Thu</b> Jan 14</time><div><p>JPMorgan, Citi, Wells Fargo<small>Earnings, before open</small></p></div><span class="yes">Open</span></li><li><time datetime="2027-01-15"><b>Fri</b> Jan 15</time><div><p>Bank of America<small>Earnings, before open</small></p></div><span class="yes">Open</span></li></ul>
-
-<h2>Further out</h2>
-<ul class="rows" id="later"><li><time datetime="2027-01-18">Mon, Jan 18</time><div>MLK Day</div><span class="no">Closed</span></li><li><time datetime="2027-01-19">Tue, Jan 19</time><div>Goldman Sachs<small>Earnings</small></div><span class="">Before open</span></li><li><time datetime="2027-01-21">Thu, Jan 21</time><div>Netflix<small>Earnings</small></div><span class="">After close</span></li><li><time datetime="2027-01-27">Wed, Jan 27</time><div>Fed rate decision</div><span class="">2:00 PM</span></li></ul>
+<ul id="days"><li class="now" aria-current="date"><time datetime="2027-01-01"><b>Fri</b> Jan 1</time><div><p>New Year’s Day</p></div><span class="no">Closed</span></li><li class="wk">Weekend</li><li><time datetime="2027-01-04"><b>Mon</b> Jan 4</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-05"><b>Tue</b> Jan 5</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-06"><b>Wed</b> Jan 6</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-07"><b>Thu</b> Jan 7</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-08"><b>Fri</b> Jan 8</time><div><p>Jobs report<small>8:30 AM</small></p></div><span class="yes">Open</span></li><li class="wk">Weekend</li><li><time datetime="2027-01-11"><b>Mon</b> Jan 11</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-12"><b>Tue</b> Jan 12</time><div></div><span class="yes">Open</span></li><li><time datetime="2027-01-13"><b>Wed</b> Jan 13</time><div><p>Inflation (CPI)<small>8:30 AM</small></p></div><span class="yes">Open</span></li><li><time datetime="2027-01-14"><b>Thu</b> Jan 14</time><div><p>JPMorgan, Citi, Wells Fargo<small>Earnings, before open</small></p></div><span class="yes">Open</span></li><li><time datetime="2027-01-15"><b>Fri</b> Jan 15</time><div><p>Bank of America<small>Earnings, before open</small></p></div><span class="yes">Open</span></li></ul>
 
 <div id="more">
 <details><summary><u>All market holidays</u></summary><ul class="rows" id="hols"><li><time datetime="2027-01-01">Jan 1, 2027</time><div>New Year’s Day</div><span class="no">Closed</span></li><li><time datetime="2027-01-18">Jan 18, 2027</time><div>MLK Day</div><span class="no">Closed</span></li><li><time datetime="2027-02-15">Feb 15, 2027</time><div>Presidents’ Day</div><span class="no">Closed</span></li><li><time datetime="2027-03-26">Mar 26, 2027</time><div>Good Friday</div><span class="no">Closed</span></li><li><time datetime="2027-05-31">May 31, 2027</time><div>Memorial Day</div><span class="no">Closed</span></li><li><time datetime="2027-06-18">Jun 18, 2027</time><div>Juneteenth (observed)</div><span class="no">Closed</span></li><li><time datetime="2027-07-05">Jul 5, 2027</time><div>Independence Day (observed)</div><span class="no">Closed</span></li><li><time datetime="2027-09-06">Sep 6, 2027</time><div>Labor Day</div><span class="no">Closed</span></li><li><time datetime="2027-11-25">Nov 25, 2027</time><div>Thanksgiving</div><span class="no">Closed</span></li><li><time datetime="2027-11-26">Nov 26, 2027</time><div>Day after Thanksgiving</div><span class="early">Closes 1 PM</span></li><li><time datetime="2027-12-24">Dec 24, 2027</time><div>Christmas (observed)</div><span class="no">Closed</span></li><li><time datetime="2028-01-17">Jan 17, 2028</time><div>MLK Day</div><span class="no">Closed</span></li><li><time datetime="2028-02-21">Feb 21, 2028</time><div>Presidents’ Day</div><span class="no">Closed</span></li><li><time datetime="2028-04-14">Apr 14, 2028</time><div>Good Friday</div><span class="no">Closed</span></li><li><time datetime="2028-05-29">May 29, 2028</time><div>Memorial Day</div><span class="no">Closed</span></li><li><time datetime="2028-06-19">Jun 19, 2028</time><div>Juneteenth</div><span class="no">Closed</span></li><li><time datetime="2028-07-03">Jul 3, 2028</time><div>Day before July 4</div><span class="early">Closes 1 PM</span></li><li><time datetime="2028-07-04">Jul 4, 2028</time><div>Independence Day</div><span class="no">Closed</span></li><li><time datetime="2028-09-04">Sep 4, 2028</time><div>Labor Day</div><span class="no">Closed</span></li><li><time datetime="2028-11-23">Nov 23, 2028</time><div>Thanksgiving</div><span class="no">Closed</span></li><li><time datetime="2028-11-24">Nov 24, 2028</time><div>Day after Thanksgiving</div><span class="early">Closes 1 PM</span></li><li><time datetime="2028-12-25">Dec 25, 2028</time><div>Christmas</div><span class="no">Closed</span></li></ul></details>
@@ -194,21 +190,19 @@ const marks=()=>[...Object.entries(HOLIDAYS).map(([d,name])=>({d,name,time:"Clos
 const byDay=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
 
 const row=(e,today)=>`<li${e.d<today?' class="past"':""}><time datetime="${e.d}">${e.long?fmt(e.d,{month:"short",day:"numeric",year:"numeric"}):short(e.d)}</time><div>${e.name}${e.note?`<small>${e.note}</small>`:""}</div><span class="${e.d<today?"":e.cls||""}">${e.time}</span></li>`;
-// The day list: two weekdays back, today, then the next ten weekdays
+// The day list: today, then the next ten weekdays
 function agenda(t){
-  const walk=(n,dir)=>{const o=[];let d=t.d;while(o.length<n){d=add(d,dir);if(dow(d)%6)o.push(d)}return o};
-  const days=[...walk(2,-1).reverse(),t.d,...walk(10,1)],off=dow(t.d)%6===0;
-  const html=days.map((d,i)=>{
+  const days=[t.d],off=dow(t.d)%6===0;
+  for(let d=add(t.d,1);days.length<11;d=add(d,1))if(dow(d)%6)days.push(d);
+  return days.map((d,i)=>{
     const ev=[...(HOLIDAYS[d]?[{name:HOLIDAYS[d]}]:[]),...(EARLY[d]?[{name:EARLY[d]}]:[]),...EVENTS.filter(e=>e.d===d),...EARNINGS.filter(e=>e.d===d).map(e=>({name:e.name,time:"Earnings, "+e.time.toLowerCase()}))];
     const wknd=dow(d)%6===0,s=HOLIDAYS[d]||wknd?["Closed","no"]:d===t.d&&t.m>=closeAt(d)?["Done","mute"]:EARLY[d]?["1 PM close","early"]:["Open","yes"];
-    return(i&&dow(d)===1&&!(off&&days[i-1]===t.d)?'<li class="wk">Weekend</li>':"")+`<li${d<t.d?' class="past"':d===t.d?' class="now" aria-current="date"':""}><time datetime="${d}"><b>${fmt(d,{weekday:"short"})}</b> ${fmt(d,{month:"short",day:"numeric"})}</time><div>${wknd?"<p>Weekend</p>":ev.map(e=>`<p>${e.name}${e.time?`<small>${e.time}</small>`:""}</p>`).join("")}</div><span class="${s[1]}">${s[0]}</span></li>`;
+    return(i&&dow(d)===1&&!(off&&days[i-1]===t.d)?'<li class="wk">Weekend</li>':"")+`<li${d===t.d?' class="now" aria-current="date"':""}><time datetime="${d}"><b>${fmt(d,{weekday:"short"})}</b> ${fmt(d,{month:"short",day:"numeric"})}</time><div>${wknd?"<p>Weekend</p>":ev.map(e=>`<p>${e.name}${e.time?`<small>${e.time}</small>`:""}</p>`).join("")}</div><span class="${s[1]}">${s[0]}</span></li>`;
   }).join("");
-  return{html,end:days[days.length-1]};
 }
 function lists(t){
-  const a=agenda(t),lastYear=Math.max(+t.d.slice(0,4)+1,2028);
-  const later=[...marks(),...EVENTS,...EARNINGS.map(e=>({...e,note:"Earnings"}))].filter(e=>e.d>a.end).sort(byDay).slice(0,4);
-  return{key:t.d+(trades(t.d)&&t.m>=closeAt(t.d)),days:a.html,later:later.map(e=>row(e,t.d)).join(""),
+  const lastYear=Math.max(+t.d.slice(0,4)+1,2028);
+  return{key:t.d+(trades(t.d)&&t.m>=closeAt(t.d)),days:agenda(t),
     hols:marks().sort(byDay).filter(e=>e.d>=t.d&&e.d<=lastYear+"-12-31").map(e=>row({...e,long:1},t.d)).join("")};
 }
 const $=i=>document.getElementById(i);
@@ -223,7 +217,7 @@ function draw(){
   const here=real.getHours()*60+real.getMinutes(),off=((here-t.m)%1440+2160)%1440-720;
   $("local").textContent=off&&a.at!=null?`${a.verb} at ${clock((a.at+off+1440)%1440)} your time`:"";
   const l=lists(t);if(drawn===l.key)return;drawn=l.key;
-  for(const k of["days","later","hols"])$(k).innerHTML=l[k];
+  for(const k of["days","hols"])$(k).innerHTML=l[k];
   
 }
 draw();setInterval(draw,10000);
