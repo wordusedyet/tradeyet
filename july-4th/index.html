@@ -88,6 +88,10 @@ details .rows{margin:4px 0 14px}
 #days i,.rows i{font-style:normal;font-weight:400;color:var(--mute)}#days i{white-space:nowrap;font-size:.94em}
 @media(max-width:350px){#days time{width:74px}}
 @media(min-width:351px) and (max-width:374px){#days li{font-size:14px;gap:7px}#days time{width:79px}}
+#days time{font-weight:700}
+#days p,.rows div{font-weight:400}
+.rows li{position:relative}.rows a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.rows li:has(a):hover{border-color:var(--yes)}
 </style>
 </head>
 <body>

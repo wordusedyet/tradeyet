@@ -3,7 +3,7 @@ import fs from "fs";
 import guides from "./src/guides.js";
 const src=f=>fs.readFileSync("src/"+f,"utf8"),SITE="https://tradeyet.com";
 const dates=src("dates.js"),logic=src("logic.js");
-const M=new Function(dates+logic+";return{HOLIDAYS,EARLY,EVENTS,EARNINGS,LAST,eastern,lists,fmt,add,dow,trades,utc,row}")();
+const M=new Function(dates+logic+";return{HOLIDAYS,EARLY,EVENTS,EARNINGS,LAST,eastern,lists,fmt,add,dow,trades,utc,row,linked}")();
 const now=process.env.NOW?new Date(process.env.NOW):new Date(),t=M.eastern(now),{fmt,add,dow,trades,HOLIDAYS,EARLY}=M;
 const LOGO='<div class="logo"><a href="/">Trade<span class="yes">Yet</span>?</a></div>';
 const analytics=fs.existsSync("src/analytics.html")?src("analytics.html"):"";

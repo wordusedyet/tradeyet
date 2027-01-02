@@ -88,6 +88,10 @@ details .rows{margin:4px 0 14px}
 #days i,.rows i{font-style:normal;font-weight:400;color:var(--mute)}#days i{white-space:nowrap;font-size:.94em}
 @media(max-width:350px){#days time{width:74px}}
 @media(min-width:351px) and (max-width:374px){#days li{font-size:14px;gap:7px}#days time{width:79px}}
+#days time{font-weight:700}
+#days p,.rows div{font-weight:400}
+.rows li{position:relative}.rows a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.rows li:has(a):hover{border-color:var(--yes)}
 </style>
 </head>
 <body>
@@ -102,9 +106,9 @@ details .rows{margin:4px 0 14px}
 </section>
 <p class="lead">On a few days a year, the NYSE and Nasdaq open at 9:30 AM as usual but close at 1:00 PM Eastern Time. After-hours trading then ends at 5:00 PM instead of 8:00 PM.</p>
 <a class="btn" href="/">Is the market open right now?</a>
-<h2>Early closes in 2027</h2><ul class="rows"><li><time datetime="2027-11-26">Nov 26, 2027</time><div>Day after Thanksgiving</div><span class="early">1:00 PM</span></li></ul>
-<h2>Early closes in 2028</h2><ul class="rows"><li><time datetime="2028-07-03">Jul 3, 2028</time><div>Day before July 4</div><span class="early">1:00 PM</span></li><li><time datetime="2028-11-24">Nov 24, 2028</time><div>Day after Thanksgiving</div><span class="early">1:00 PM</span></li></ul>
-<h2>Early closes in 2029</h2><ul class="rows"><li><time datetime="2029-07-03">Jul 3, 2029</time><div>Day before July 4</div><span class="early">1:00 PM</span></li><li><time datetime="2029-11-23">Nov 23, 2029</time><div>Day after Thanksgiving</div><span class="early">1:00 PM</span></li><li><time datetime="2029-12-24">Dec 24, 2029</time><div>Christmas Eve</div><span class="early">1:00 PM</span></li></ul>
+<h2>Early closes in 2027</h2><ul class="rows"><li><time datetime="2027-11-26">Nov 26, 2027</time><div><a href="/black-friday/">Day after Thanksgiving</a></div><span class="early">1:00 PM</span></li></ul>
+<h2>Early closes in 2028</h2><ul class="rows"><li><time datetime="2028-07-03">Jul 3, 2028</time><div>Day before July 4</div><span class="early">1:00 PM</span></li><li><time datetime="2028-11-24">Nov 24, 2028</time><div><a href="/black-friday/">Day after Thanksgiving</a></div><span class="early">1:00 PM</span></li></ul>
+<h2>Early closes in 2029</h2><ul class="rows"><li><time datetime="2029-07-03">Jul 3, 2029</time><div>Day before July 4</div><span class="early">1:00 PM</span></li><li><time datetime="2029-11-23">Nov 23, 2029</time><div><a href="/black-friday/">Day after Thanksgiving</a></div><span class="early">1:00 PM</span></li><li><time datetime="2029-12-24">Dec 24, 2029</time><div><a href="/christmas-eve/">Christmas Eve</a></div><span class="early">1:00 PM</span></li></ul>
 <p class="lead">The day after Thanksgiving is always an early close. The days before July 4 and Christmas are early closes only in some years, depending on where the holiday lands.</p>
 <h2>Hours and key dates</h2>
 <ul class="links"><li><a href="/market-holidays/">Market holidays</a></li><li><a href="/early-close/">Early close days</a></li><li><a href="/market-hours/">Market hours by time zone</a></li><li><a href="/after-hours/">Pre-market and after-hours</a></li><li><a href="/overnight-trading/">Overnight trading</a></li><li><a href="/weekends/">Weekends</a></li><li><a href="/fed-meetings/">Fed meeting dates</a></li><li><a href="/jobs-report/">Jobs report dates</a></li><li><a href="/cpi-report/">Inflation (CPI) dates</a></li></ul>

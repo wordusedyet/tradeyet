@@ -38,6 +38,8 @@ const marks=()=>[...Object.entries(HOLIDAYS).map(([d,name])=>({d,name,time:"Clos
 const byDay=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
 
 const row=(e,today)=>`<li${e.d<today?' class="past"':""}><time datetime="${e.d}">${e.long?fmt(e.d,{month:"short",day:"numeric",year:"numeric"}):short(e.d)}</time><div>${e.name}${e.note?`<small>${e.note}</small>`:""}</div><span class="${e.d<today?"":e.cls||""}">${e.time}</span></li>`;
+const PAGE={"New Year’s Day":"new-years-day","MLK Day":"mlk-day","Presidents’ Day":"presidents-day","Good Friday":"good-friday","Memorial Day":"memorial-day","Juneteenth":"juneteenth","Independence Day":"july-4th","Labor Day":"labor-day","Thanksgiving":"thanksgiving","Christmas":"christmas","Day after Thanksgiving":"black-friday","Christmas Eve":"christmas-eve"};
+const linked=name=>`<a href="/${PAGE[name.replace(" (observed)","")]||"early-close"}/">${name}</a>`;
 const SHORT={"Inflation (CPI)":"CPI inflation","Fed rate decision":"Fed decision"};
 // The day list: today, then the next ten weekdays
 function agenda(t){
@@ -52,5 +54,5 @@ function agenda(t){
 function lists(t){
   const lastYear=Math.max(+t.d.slice(0,4)+1,2028);
   return{key:t.d+(trades(t.d)&&t.m>=closeAt(t.d)),days:agenda(t),
-    hols:marks().sort(byDay).filter(e=>e.d>=t.d&&e.d<=lastYear+"-12-31").map(e=>row({...e,long:1},t.d)).join("")};
+    hols:marks().sort(byDay).filter(e=>e.d>=t.d&&e.d<=lastYear+"-12-31").map(e=>row({...e,name:linked(e.name),long:1},t.d)).join("")};
 }

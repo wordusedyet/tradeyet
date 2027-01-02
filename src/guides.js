@@ -1,6 +1,6 @@
 // Pages for the other questions people search. Uses the helpers in build.mjs.
 export default function guides({t,M,state,full}){
-  const {fmt,row,HOLIDAYS,EARLY,EVENTS}=M;
+  const {fmt,row,linked,HOLIDAYS,EARLY,EVENTS}=M;
   const big=d=>fmt(d,{month:"short",day:"numeric"}),year=d=>d.slice(0,4),wd=d=>fmt(d,{weekday:"long"});
   const next=ds=>ds.filter(d=>d>=t.d).sort()[0];
   const plain=rows=>`<ul class="rows">${rows.map(([a,b,s])=>`<li><div>${a}${s?`<small>${s}</small>`:""}</div><span>${b}</span></li>`).join("")}</ul>`;
@@ -17,12 +17,12 @@ export default function guides({t,M,state,full}){
     desc:`The next US stock market holiday is ${HOLIDAYS[h].replace(" (observed)","")}, ${full(h)}. See every day the NYSE and Nasdaq are closed.`,
     h1:"When is the next stock market holiday?",when:"Next market holiday",ans:big(h),cls:"no",why:HOLIDAYS[h],next:`${wd(h)} · Closed all day`,
     lead:"The NYSE and Nasdaq close for 10 holidays in a normal year. Columbus Day and Veterans Day are not on the list, even though they are federal holidays. Good Friday is on it, even though it is not a federal holiday.",
-    more:byYear(hol,"Stock market holidays",d=>HOLIDAYS[d],d=>`<i>${wd(d)}</i>`,"no")+`\n<p class="lead">When a holiday lands on a Saturday, the market usually closes on Friday. When it lands on a Sunday, it closes on Monday. New Year’s Day on a Saturday gets no weekday off, which is why 2028 has only nine.</p>`});
+    more:byYear(hol,"Stock market holidays",d=>linked(HOLIDAYS[d]),d=>`<i>${wd(d)}</i>`,"no")+`\n<p class="lead">When a holiday lands on a Saturday, the market usually closes on Friday. When it lands on a Sunday, it closes on Monday. New Year’s Day on a Saturday gets no weekday off, which is why 2028 has only nine.</p>`});
   if(e)G.push({slug:"early-close",link:"Early close days",title:`Stock Market Early Close Days ${year(e)} | TradeYet`,
     desc:`The next early close for the US stock market is ${full(e)}. The NYSE and Nasdaq close at 1:00 PM ET.`,
     h1:"When does the stock market close early?",when:"Next early close",ans:big(e),cls:"early",why:EARLY[e],next:`${wd(e)} · Closes at 1:00 PM ET`,
     lead:"On a few days a year, the NYSE and Nasdaq open at 9:30 AM as usual but close at 1:00 PM Eastern Time. After-hours trading then ends at 5:00 PM instead of 8:00 PM.",
-    more:byYear(early,"Early closes in",d=>EARLY[d],()=>"1:00 PM","early")+`\n<p class="lead">The day after Thanksgiving is always an early close. The days before July 4 and Christmas are early closes only in some years, depending on where the holiday lands.</p>`});
+    more:byYear(early,"Early closes in",d=>EARLY[d]==="Day before July 4"?EARLY[d]:linked(EARLY[d]),()=>"1:00 PM","early")+`\n<p class="lead">The day after Thanksgiving is always an early close. The days before July 4 and Christmas are early closes only in some years, depending on where the holiday lands.</p>`});
   const Z=[["Eastern","America/New_York"],["Central","America/Chicago"],["Mountain","America/Denver"],["Pacific","America/Los_Angeles"],["Alaska","America/Anchorage"]],V=[["Arizona","America/Phoenix"],["Hawaii","Pacific/Honolulu"]];
   G.push({slug:"market-hours",link:"Market hours by time zone",title:"What Time Does the Stock Market Open and Close? | TradeYet",
     desc:"The US stock market opens at 9:30 AM and closes at 4:00 PM Eastern Time, Monday to Friday. See the hours in your time zone.",
