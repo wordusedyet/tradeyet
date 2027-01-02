@@ -126,6 +126,7 @@ write("privacy/index.html",page({path:"/privacy/",title:"Privacy and Disclaimer 
 ${LOGO}
 <h1 class="gap">Privacy</h1>
 <p class="lead">TradeYet has no accounts, ads or cookies, and we don’t sell or collect your personal information. Our host, GitHub, may log basic details such as your internet address to keep the site running.</p>
+<p class="lead">We count visits with Cloudflare Web Analytics, which does not use cookies. It shows us totals, such as how many people visit and which pages they read, not who you are.</p>
 <p class="lead">Links to other sites, such as Ko-fi, follow those sites’ own privacy policies.</p>
 <h2>Disclaimer</h2>
 <p class="lead">This site is for general information only and is not financial advice. We work to keep it accurate, but dates and hours can change and mistakes can happen. Check with your broker or the exchange before you trade. You use this site at your own risk.</p>
