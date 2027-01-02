@@ -1,0 +1,31 @@
+# Companies whose earnings dates we track (30). One per line, short name as shown on the site.
+Apple
+Nvidia
+Microsoft
+Alphabet
+Amazon
+Meta
+Tesla
+Broadcom
+SpaceX
+Anthropic
+Netflix
+AMD
+Micron
+JPMorgan
+Bank of America
+Citi
+Wells Fargo
+Goldman Sachs
+Visa
+Mastercard
+Walmart
+Costco
+Home Depot
+McDonald's
+Coca-Cola
+Disney
+Nike
+Eli Lilly
+Johnson & Johnson
+ExxonMobil
