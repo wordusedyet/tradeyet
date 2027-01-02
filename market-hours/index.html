@@ -99,6 +99,8 @@ details .rows{margin:4px 0 14px}
 .lead.mute{color:var(--mute);font-size:14px}.fine a{white-space:nowrap}
 h1.gap{margin-top:20px}
 #more a{color:var(--mute);text-decoration-color:var(--bubble);text-underline-offset:3px}#more a:hover{color:var(--yes)}
+#box #ans.times{margin:10px 0 4px;font-size:30px;line-height:1.3;letter-spacing:-.5px}#why:empty{display:none}
+@media(max-width:350px){#box #ans.times{font-size:25px}}
 </style>
 </head>
 <body>
@@ -106,9 +108,9 @@ h1.gap{margin-top:20px}
 <div class="logo"><a href="/">Trade<span class="yes">Yet</span>?</a></div>
 <h1>What time does the stock market open and close?</h1>
 <section id="box" aria-label="Answer">
-<div id="when">Monday to Friday, Eastern Time</div>
-<div id="ans" class="yes long xl">9:30–4:00</div>
-<div id="why">Opens 9:30 AM, closes 4:00 PM ET</div>
+<div id="when">Open Monday to Friday</div>
+<div id="ans" class="yes times date">Opens 9:30 AM ET<br>Closes 4:00 PM ET</div>
+<div id="why"></div>
 <div id="next">Except market holidays and early closes</div>
 </section>
 <p class="lead">Regular hours for the NYSE and Nasdaq are 9:30 AM to 4:00 PM Eastern Time. The market does not close for lunch.</p>
