@@ -123,7 +123,7 @@ ${MORE(g.slug)}
 const l=M.lists({d:t.d,m:0});
 const KEYLINKS=plain(G.filter(g=>!["market-holidays","early-close"].includes(g.slug)).map(g=>[g.slug,g.link]));
 const fill={...l,LOGO,KEYLINKS};
-write("index.html",page({path:"/",title:"Is the Stock Market Open? Live Yes or No | TradeYet",desc:"Is the US stock market open right now? Yes or no, plus overnight and after-hours status, market holidays, early closes and this week’s key dates.",body:src("home.html").replace(/\{\{(\w+)\}\}/g,(_,k)=>{if(!(k in fill))throw Error(k);return fill[k]}),js:dates+logic+src("page.js")}));
+write("index.html",page({path:"/",title:"Is the Stock Market Open Today? Live Yes or No | TradeYet",desc:"Is the US stock market open today? Get a live yes or no, plus early closes, market holidays and this week’s key dates.",body:src("home.html").replace(/\{\{(\w+)\}\}/g,(_,k)=>{if(!(k in fill))throw Error(k);return fill[k]}),js:dates+logic+src("page.js")}));
 write("privacy/index.html",page({path:"/privacy/",title:"Privacy and Disclaimer | TradeYet",desc:"TradeYet has no accounts, ads or cookies. This site is for general information only and is not financial advice.",body:`<main>
 ${LOGO}
 <h1 class="gap">Privacy and disclaimer</h1>
